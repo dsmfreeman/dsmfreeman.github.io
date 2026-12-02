@@ -382,6 +382,12 @@
   }
   footer a { color: var(--ink-light); }
 
+  /* PHOTO GALLERIES: up to 4 per stop, always one row */
+  .photo-gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 0 0 18px; }
+  .gal-thumb { display: block; aspect-ratio: 1; overflow: hidden; border-radius: 4px; background: var(--ink-faint); }
+  .gal-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity 0.15s; }
+  .gal-thumb img:hover { opacity: 0.88; }
+
   @media (max-width: 600px) {
     header { padding: 2rem 1.25rem 1.75rem; }
     main { padding: 1.5rem 1rem 3rem; }
@@ -405,7 +411,7 @@
 </header>
 
 <div class="alerts-bar">
-  <h3>✅ Trip complete — photos coming soon</h3>
+  <h3>✅ Trip complete — photos under each stop (tap to enlarge)</h3>
   <div class="alerts-list">
     <div class="alert-item">✅ Booked: flights (with special meals), hotels, Navibus, Palacio Real + Royal Kitchens, Lalina, La Gatoteca + Okashi (Wed), Toledo train + Jewish tour, SIX (Thu)</div>
         <div class="alert-item">🕙 Plan assumes no departures from the hotel before 10am</div>
@@ -446,6 +452,7 @@
     <tr><td class="k">Sun 11/29</td><td>UA59</td><td>FRA 1:30pm → SFO 4:05pm</td><td>United Polaris Business</td></tr>
   </table>
   </div>
+  <div class="photo-gallery"><a href="https://delphiresear.ch/madrid-photos-web/IMG_1923.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_1923.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_1928.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_1928.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_9739.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_9739.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_9744.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_9744.jpeg" loading="lazy" alt=""></a></div>
 
   <div class="section-label">Booked — hotels</div>
   <div class="block">
@@ -495,6 +502,7 @@
     </div> -->
     <div class="tags"><span class="tag t-act">lounge</span><span class="tag t-gfx">ask for GF menu</span></div>
   </div>
+  <div class="photo-gallery"><a href="https://delphiresear.ch/madrid-photos-web/IMG_9752.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_9752.jpeg" loading="lazy" alt=""></a></div>
 
   <div class="block">
     <div class="block-time">8:55 pm → 11:35 pm</div>
@@ -502,6 +510,7 @@
     <div class="block-detail">Madrid arrival is at T2. Carry-on only, so straight out to the flat-fare taxi (€33 within the M-30, 24/7, no supplements). A taxi takes 4 passengers, or use an XL car if the carry-ons won't fit. About 25 minutes to the hotel at that hour.</div>
     <div class="tags"><span class="tag t-move">taxi</span></div>
   </div>
+  <div class="photo-gallery"><a href="https://delphiresear.ch/madrid-photos-web/IMG_9754.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_9754.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_9764.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_9764.jpeg" loading="lazy" alt=""></a></div>
 </div>
 
 <!-- ===== DAY 1 ===== -->
@@ -519,6 +528,7 @@
     <div class="block-detail">Breakfast is included for all four of us (FHR, two per room). Ask what's gluten-free. Head out around 10.</div>
     <div class="tags"><span class="tag t-food">breakfast</span></div>
   </div>
+  <div class="photo-gallery"><a href="https://delphiresear.ch/madrid-photos-web/IMG_9771.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_9771.jpeg" loading="lazy" alt=""></a></div>
 
 
 
@@ -533,6 +543,7 @@
     <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Mercado+de+San+Miguel+Madrid" target="_blank">📍 Plaza de San Miguel</a>
     <div class="note">Backup slot: Saturday 10:00, when the market opens, before the airport. It's 5 minutes from the hotel. The Plaza Mayor Christmas market next door opens Friday, Nov 27, and is planned for Friday evening.</div>
   </div>
+  <div class="photo-gallery"><a href="https://delphiresear.ch/madrid-photos-web/IMG_9779.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_9779.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_9782.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_9782.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_9783.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_9783.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_9789.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_9789.jpeg" loading="lazy" alt=""></a></div>
 
   <div class="block">
     <div class="block-time">~2:00 pm</div>
@@ -542,6 +553,7 @@
     <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=El+Corte+Ingles+Preciados+Calle+de+Preciados+3+Madrid" target="_blank">📍 C. de Preciados 3</a>
     <a class="map-link web" href="https://www.elcorteingles.es/centroscomerciales/es/eci/centros/centro-comercial-preciados-callao" target="_blank">🔗 Store info</a>
   </div>
+  <div class="photo-gallery"><a href="https://delphiresear.ch/madrid-photos-web/IMG_9799.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_9799.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_9813.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_9813.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_9815.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_9815.jpeg" loading="lazy" alt=""></a></div>
 
   <div class="block">
     <div class="block-time">~3:00 pm</div>
@@ -552,6 +564,7 @@
     <a class="map-link web" href="https://chocolateria1902.com/" target="_blank">🔗 Website + menu</a>
     <div class="note">Next door: the Monasterio de las Descalzas Reales, a royal convent founded by Habsburg princesses. Guided visits only (see to-do).</div>
   </div>
+  <div class="photo-gallery"><a href="https://delphiresear.ch/madrid-photos-web/IMG_9807.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_9807.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_9808.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_9808.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_9810.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_9810.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_9811.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_9811.jpeg" loading="lazy" alt=""></a></div>
 
 
   <div class="block">
@@ -560,6 +573,7 @@
     <div class="block-detail">5:00pm in Madrid is 8:00am in California. Rest up before dinner.</div>
     <div class="tags"><span class="tag t-move">8:00–9:30am Pacific</span></div>
   </div>
+  <div class="photo-gallery"><a href="https://delphiresear.ch/madrid-photos-web/IMG_9817.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_9817.jpeg" loading="lazy" alt=""></a></div>
 
   <div class="block">
     <div class="block-time">~6:30 pm · after the conferences</div>
@@ -570,6 +584,7 @@
     <a class="map-link web" href="https://www.esmadrid.com/agenda/navidena-mercadillo-plaza-espana" target="_blank">🔗 Info</a>
     <div class="warn">⚠ The food area is mostly not gluten-free. Save appetites for Bastardi.</div>
   </div>
+  <div class="photo-gallery"><a href="https://delphiresear.ch/madrid-photos-web/IMG_9827.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_9827.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_9829.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_9829.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_9832.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_9832.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_9840.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_9840.jpeg" loading="lazy" alt=""></a></div>
 
   <div class="block">
     <div class="block-time">~8:00 pm</div>
@@ -579,6 +594,7 @@
     <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Bastardi+Calle+de+Manuela+Malasana+7+Madrid" target="_blank">📍 C. de Manuela Malasaña 7</a>
     <a class="map-link web" href="https://bastardiristorante.com/carta/" target="_blank">🔗 Menu</a>
   </div>
+  <div class="photo-gallery"><a href="https://delphiresear.ch/madrid-photos-web/IMG_9844.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_9844.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_9845.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_9845.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_9849.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_9849.jpeg" loading="lazy" alt=""></a></div>
 </div>
 
 <!-- ===== DAY 2 ===== -->
@@ -596,6 +612,7 @@
     <div class="block-detail">Included for all four of us. Leave by 10:50 for the 11:00 changing of the guard, a 5-minute walk.</div>
     <div class="tags"><span class="tag t-food">breakfast</span></div>
   </div>
+  <div class="photo-gallery"><a href="https://delphiresear.ch/madrid-photos-web/IMG_9858.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_9858.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_9859.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_9859.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_9860.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_9860.jpeg" loading="lazy" alt=""></a></div>
 
 
   <div class="block">
@@ -604,6 +621,7 @@
     <div class="block-detail">Every Wednesday and Saturday from 11:00 to 14:00, guards are relieved every half hour at the Puerta del Príncipe. It's free, but it can be called off in bad weather. Watch the 11:00 relief, then go into the palace. The big monthly Relevo Solemne is the first Wednesday (Dec 2), so we just miss it.</div>
     <div class="tags"><span class="tag t-act">royals 👑</span><span class="tag t-act">free</span></div>
   </div>
+  <div class="photo-gallery"><a href="https://delphiresear.ch/madrid-photos-web/IMG_9863.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_9863.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_9868.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_9868.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_9869.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_9869.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_1956.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_1956.jpeg" loading="lazy" alt=""></a></div>
 
 
   <div class="block priority">
@@ -620,6 +638,7 @@
     <a class="map-link web" href="https://tickets.patrimonionacional.es/en/tickets/cocinas-palacio-real-de-madrid" target="_blank">🔗 Royal Kitchens tickets</a>
     <div class="warn">⚠ The palace can close at short notice for official events. Check the morning of.</div>
   </div>
+  <div class="photo-gallery"><a href="https://delphiresear.ch/madrid-photos-web/IMG_9871.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_9871.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_1976.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_1976.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_9886.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_9886.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_9880.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_9880.jpeg" loading="lazy" alt=""></a></div>
 
 
 
@@ -631,6 +650,7 @@
     <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Lalina+Bravas+y+Tapas+Plaza+de+la+Cebada+2+Madrid" target="_blank">📍 Pl. de la Cebada 2</a>
     <a class="map-link web" href="https://restaurantelalina.com/nuestra-carta/" target="_blank">🔗 Menu</a>
   </div>
+  <div class="photo-gallery"><a href="https://delphiresear.ch/madrid-photos-web/IMG_9896.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_9896.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_9901.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_9901.jpeg" loading="lazy" alt=""></a></div>
 
   <div class="block">
     <div class="block-time">3:30 – 4:00 pm · done</div>
@@ -643,6 +663,7 @@
     <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=La+Gatoteca+Calle+del+Duque+de+Rivas+7+Madrid" target="_blank">📍 C. del Duque de Rivas 7</a>
     <a class="map-link web" href="https://lagatoteca.es/visitanos" target="_blank">🔗 Visit info</a>
   </div>
+  <div class="photo-gallery"><a href="https://delphiresear.ch/madrid-photos-web/IMG_1996.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_1996.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_9906.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_9906.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_9909.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_9909.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_9907.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_9907.jpeg" loading="lazy" alt=""></a></div>
 
   <div class="block">
     <div class="block-time">~4:15 pm</div>
@@ -653,12 +674,14 @@
     <a class="map-link web" href="https://www.esmadrid.com/en/tourist-information/turron-museum" target="_blank">🔗 Info</a>
     <div class="warn">⚠ Celiac caution at the tasting. Polvorones and mantecados contain wheat flour, and Alicante (hard) turrón usually has a wafer layer. Soft Jijona turrón is usually just almonds, honey, sugar, and egg. Only eat items labeled <span class="es">sin gluten</span>.</div>
   </div>
+  <div class="photo-gallery"><a href="https://delphiresear.ch/madrid-photos-web/IMG_9912.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_9912.jpeg" loading="lazy" alt=""></a></div>
 
   <div class="block">
     <div class="block-time">~5:00 – 6:15 pm</div>
     <div class="block-title">🏨 Back to the hotel</div>
     <div class="block-detail">Rest and dry off before Navibus. The meeting point by the Retiro is about 25 minutes' walk, or a short taxi.</div>
   </div>
+  <div class="photo-gallery"><a href="https://delphiresear.ch/madrid-photos-web/IMG_9916.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_9916.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_9920.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_9920.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_9924.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_9924.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_9926.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_9926.jpeg" loading="lazy" alt=""></a></div>
 
   <div class="block">
     <div class="block-time">6:45 pm meet · 7:00 – 7:50 pm</div>
@@ -668,6 +691,7 @@
     <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Calle+de+Alfonso+XII+52+Madrid" target="_blank">📍 Meeting point</a>
     <div class="warn">⚠ Rain is forecast and the top deck is open. Check with Navibus before heading over.</div>
   </div>
+  <div class="photo-gallery"><a href="https://delphiresear.ch/madrid-photos-web/IMG_9928.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_9928.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_9937.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_9937.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_9949.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_9949.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_9961.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_9961.jpeg" loading="lazy" alt=""></a></div>
 
   <div class="block">
     <div class="block-time">8:15 pm · reservation confirmed</div>
@@ -677,6 +701,7 @@
     <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Okashi+Sanda+Calle+San+Vicente+Ferrer+22+Madrid" target="_blank">📍 C. San Vicente Ferrer 22</a>
     <a class="map-link web" href="https://cartaresto.com/okashi/malasana" target="_blank">🔗 Menu</a>
   </div>
+  <div class="photo-gallery"><a href="https://delphiresear.ch/madrid-photos-web/IMG_9968.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_9968.jpeg" loading="lazy" alt=""></a></div>
 </div>
 
 <!-- ===== DAY 3 ===== -->
@@ -694,6 +719,7 @@
     <div class="block-detail">Metro or taxi to Atocha, then the 11:15 Renfe train to Toledo, about 33 minutes. Leave time for the security check at Atocha before boarding.</div>
     <div class="tags"><span class="tag t-move">train</span><span class="tag t-booked">booked ✓</span></div>
   </div>
+  <div class="photo-gallery"><a href="https://delphiresear.ch/madrid-photos-web/IMG_9976.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_9976.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_9977.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_9977.jpeg" loading="lazy" alt=""></a></div>
 
   <div class="block priority">
     <div class="block-time">12:00 – 2:30 pm · booked</div>
@@ -707,6 +733,7 @@
     <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Sinagoga+del+Transito+Toledo" target="_blank">📍 Sinagoga del Tránsito</a>
     <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Sinagoga+Santa+Maria+la+Blanca+Toledo" target="_blank">📍 Santa María la Blanca</a>
   </div>
+  <div class="photo-gallery"><a href="https://delphiresear.ch/madrid-photos-web/IMG_9996.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_9996.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_9987.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_9987.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_0021.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_0021.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_0039.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_0039.jpeg" loading="lazy" alt=""></a></div>
 
   <div class="block">
     <div class="block-time">~2:30 – 3:45 pm</div>
@@ -717,6 +744,7 @@
     <a class="map-link web" href="http://www.comesentoledo.com/carta-menu" target="_blank">🔗 Menu</a>
     <div class="note">The station is outside the old walls, so allow 15–20 minutes by taxi or bus to make the 4:25 train back.</div>
   </div>
+  <div class="photo-gallery"><a href="https://delphiresear.ch/madrid-photos-web/IMG_0051.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_0051.jpeg" loading="lazy" alt=""></a></div>
 
   <div class="block">
     <div class="block-time">4:25 pm train · back ~5:00 pm</div>
@@ -724,6 +752,7 @@
     <div class="block-detail">The 4:25 Renfe train back to Atocha, then Metro or taxi to the hotel.</div>
     <div class="tags"><span class="tag t-move">train</span><span class="tag t-booked">booked ✓</span></div>
   </div>
+  <div class="photo-gallery"><a href="https://delphiresear.ch/madrid-photos-web/IMG_0056.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_0056.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_0059.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_0059.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_2041.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_2041.jpeg" loading="lazy" alt=""></a></div>
 
   <div class="block">
     <div class="block-time">~6:00 pm · snack before the show</div>
@@ -734,6 +763,7 @@
     <a class="map-link web" href="https://www.pastelerialaorientalsingluten.com/" target="_blank">🔗 Website</a>
     <div class="warn">⚠ There are two shops side by side. Make sure you're in the <span class="es">sin gluten</span> one.</div>
   </div>
+  <div class="photo-gallery"><a href="https://delphiresear.ch/madrid-photos-web/IMG_0069.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_0069.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_0070.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_0070.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_0071.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_0071.jpeg" loading="lazy" alt=""></a></div>
 
   <div class="block priority">
     <div class="block-time">8:00 – ~9:20 pm</div>
@@ -742,6 +772,7 @@
     <div class="tags"><span class="tag t-act">musical 🎭</span></div>
     <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Teatro+Gran+Via+Gran+Via+66+Madrid" target="_blank">📍 Teatro Gran Vía</a>
   </div>
+  <div class="photo-gallery"><a href="https://delphiresear.ch/madrid-photos-web/IMG_0076.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_0076.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_0078.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_0078.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_0085.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_0085.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_0087.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_0087.jpeg" loading="lazy" alt=""></a></div>
 
 </div>
 
@@ -773,6 +804,7 @@
     <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Museo+Reina+Sofia+Edificio+Sabatini+Madrid" target="_blank">📍 Sabatini Building entrance</a>
     <a class="map-link web" href="https://www.museoreinasofia.es/en/visit" target="_blank">🔗 Visit info + tickets</a>
   </div>
+  <div class="photo-gallery"><a href="https://delphiresear.ch/madrid-photos-web/IMG_0101.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_0101.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_0103.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_0103.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_0104.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_0104.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_0105.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_0105.jpeg" loading="lazy" alt=""></a></div>
 
   <div class="block">
     <div class="block-time">12:30 – 1:30 pm · spontaneous</div>
@@ -781,6 +813,7 @@
     <div class="tags"><span class="tag t-act">immersive art</span></div>
     <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=IKONO+Madrid+Atocha" target="_blank">📍 IKONO, Atocha</a>
   </div>
+  <div class="photo-gallery"><a href="https://delphiresear.ch/madrid-photos-web/IMG_0114.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_0114.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_0123.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_0123.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_0135.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_0135.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_0139.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_0139.jpeg" loading="lazy" alt=""></a></div>
 
   <div class="block">
     <div class="block-time">1:30 – 2:30 pm</div>
@@ -793,6 +826,7 @@
     <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Real+Jardin+Botanico+Madrid" target="_blank">📍 Real Jardín Botánico</a>
     <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Palacio+de+Cristal+Retiro+Madrid" target="_blank">📍 Palacio de Cristal</a>
   </div>
+  <div class="photo-gallery"><a href="https://delphiresear.ch/madrid-photos-web/FullSizeRender-4.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/FullSizeRender-4.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_0167.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_0167.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_0168.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_0168.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_0183.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_0183.jpeg" loading="lazy" alt=""></a></div>
 
   <div class="block">
     <div class="block-time">~2:45 pm</div>
@@ -802,6 +836,7 @@
     <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Thai+Retiro+Calle+Villanueva+33+Madrid" target="_blank">📍 C. de Villanueva 33</a>
     <a class="map-link web" href="https://thairetiro.com/" target="_blank">🔗 Website</a>
   </div>
+  <div class="photo-gallery"><a href="https://delphiresear.ch/madrid-photos-web/IMG_0186.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_0186.jpeg" loading="lazy" alt=""></a></div>
 
   <div class="block">
     <div class="block-time">Afternoon</div>
@@ -820,6 +855,7 @@
     <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Queseria+Cultivo+Carrera+de+San+Francisco+14+Madrid" target="_blank">📍 Carrera de San Francisco 14</a>
     <a class="map-link web" href="https://queseriacultivo.com/" target="_blank">🔗 Website</a>
   </div>
+  <div class="photo-gallery"><a href="https://delphiresear.ch/madrid-photos-web/IMG_2121.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_2121.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_2123.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_2123.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_2127.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_2127.jpeg" loading="lazy" alt=""></a></div>
 
 
 
@@ -830,6 +866,7 @@
     <div class="tags"><span class="tag t-act">market</span><span class="tag t-act">Christmas 🎄</span><span class="tag t-act">free</span></div>
     <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Plaza+Mayor+Madrid" target="_blank">📍 Plaza Mayor</a>
   </div>
+  <div class="photo-gallery"><a href="https://delphiresear.ch/madrid-photos-web/IMG_0211.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_0211.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_0217.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_0217.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_2128.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_2128.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_2137.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_2137.jpeg" loading="lazy" alt=""></a></div>
 
   <div class="block">
     <div class="block-time">After Plaza Mayor</div>
@@ -872,6 +909,7 @@
     <div class="gf-note">🌾 GF at the market: Glühwein, Kinderpunsch, roasted chestnuts, and candied almonds are usually naturally gluten-free. Lebkuchen, Stollen, crêpes, and Reibekuchen (potato pancakes, usually made with flour) are not. For Bratwurst, ask "<span class="es">glutenfrei?</span>" and get it without the roll. Bring backup snacks from Madrid.</div>
     <div class="tags"><span class="tag t-act">Weihnachtsmarkt 🎄</span><span class="tag t-gfx">bring backup snacks</span></div>
   </div>
+  <div class="photo-gallery"><a href="https://delphiresear.ch/madrid-photos-web/IMG_2168.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_2168.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_0284.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_0284.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_0272.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_0272.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_0292.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_0292.jpeg" loading="lazy" alt=""></a></div>
 </div>
 
 <!-- ===== DAY 6 ===== -->
@@ -888,6 +926,7 @@
     <div class="block-detail">Checkout is at noon. Allow time for non-Schengen exit passport control. Lounge: with Star Gold, Lufthansa's Senator and Business lounges in the non-Schengen area.</div>
     <div class="tags"><span class="tag t-move">flight</span><span class="tag t-gf">Torrey GFML · Ellie AVML ✓</span></div>
   </div>
+  <div class="photo-gallery"><a href="https://delphiresear.ch/madrid-photos-web/IMG_2172.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_2172.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_2173.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_2173.jpeg" loading="lazy" alt=""></a><a href="https://delphiresear.ch/madrid-photos-web/IMG_2176.jpeg" target="_blank" class="gal-thumb"><img src="https://delphiresear.ch/madrid-photos-web/IMG_2176.jpeg" loading="lazy" alt=""></a></div>
 </div>
 
 </main>
