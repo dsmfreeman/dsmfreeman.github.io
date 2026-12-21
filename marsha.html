@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400&text=%D7%96%D7%9B%D7%A8%D7%95%D7%A0%D7%94%20%D7%9C%D7%91%D7%A8%D7%9B%D7%94&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg-start: #bfd2e8;
@@ -18,10 +19,12 @@
     --muted: #6b6b6b;
     --rule: #c8d5e3;
     --link: #3d5a80;
+    --card: rgba(255, 255, 255, 0.55);
     --serif: "Cormorant Garamond", Georgia, serif;
     --sans: "DM Sans", -apple-system, Helvetica, Arial, sans-serif;
   }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
   body {
     margin: 0;
     min-height: 100vh;
@@ -29,19 +32,23 @@
     color: var(--text);
     font-family: var(--sans);
     font-size: 17px;
-    line-height: 1.55;
+    line-height: 1.6;
   }
   main {
-    max-width: 640px;
+    max-width: 720px;
     margin: 0 auto;
     padding: 56px 24px 64px;
   }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Header */
   header {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 28px;
-    margin-bottom: 40px;
+    margin-bottom: 32px;
   }
   .photo {
     width: 160px;
@@ -51,7 +58,10 @@
     box-shadow: 0 2px 12px rgba(40, 60, 90, 0.15);
     flex-shrink: 0;
   }
-  .eyebrow {
+  /* Hebrew has no italic form, so set it upright */
+  .hebrew { font-family: "Frank Ruhl Libre", "Times New Roman", serif; font-style: normal; font-size: 1.45rem; }
+  .sep { margin: 0 0.6em; }
+  .eyebrow, .blessing {
     font-family: var(--serif);
     font-style: italic;
     font-size: 1.25rem;
@@ -65,32 +75,167 @@
     line-height: 1.1;
     margin: 4px 0 0;
   }
-  section {
-    border-top: 1px solid var(--rule);
-    padding: 28px 0;
+
+  /* Section nav */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 22px;
+    padding: 12px 0;
+    margin: 0 -24px 8px;
+    background: rgba(236, 242, 249, 0.85);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.95rem;
+    font-weight: 500;
   }
+
+  /* Sections */
+  section { padding: 36px 0 12px; }
   h2 {
     font-family: var(--serif);
     font-weight: 600;
-    font-size: 1.75rem;
-    margin: 0 0 8px;
+    font-size: 2rem;
+    margin: 0 0 16px;
   }
-  .when { font-weight: 500; margin: 0; }
-  .note { color: var(--muted); margin: 0; }
-  .where { margin: 10px 0 0; }
-  a { color: var(--link); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .zoom { margin: 10px 0 0; }
-  .intro { margin: 0; }
-  .donations { list-style: none; padding: 0; margin: 16px 0 0; }
+  h3 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.45rem;
+    margin: 0;
+  }
+  .byline { color: var(--muted); font-size: 0.95rem; margin: 0 0 12px; }
+  .source { color: var(--muted); font-size: 0.95rem; }
+  .placeholder { color: var(--muted); font-style: italic; }
+  /* Draft-only marker for details still to fill in */
+  .todo { background: #fff1a8; color: #6b5200; padding: 0 4px; border-radius: 3px; font-style: normal; }
+
+  /* Obituary: drop cap on the first paragraph */
+  .obituary > p:first-of-type::first-letter {
+    font-family: var(--serif);
+    font-weight: 600;
+    float: left;
+    font-size: 3.6rem;
+    line-height: 0.85;
+    padding: 6px 8px 0 0;
+    color: var(--link);
+  }
+
+  /* Eulogies and remembrances */
+  article {
+    background: var(--card);
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin: 0 0 18px;
+  }
+  article p { margin: 0 0 12px; }
+  article ul { margin: 0 0 12px; padding-left: 22px; }
+  article li { margin-bottom: 8px; }
+  details summary {
+    cursor: pointer;
+    color: var(--link);
+    font-weight: 500;
+    list-style: none;
+  }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::after { content: " \2192"; }
+  details[open] summary { display: none; }
+  .remembrance blockquote {
+    margin: 0 0 10px;
+    font-family: var(--serif);
+    font-size: 1.22rem;
+    line-height: 1.45;
+  }
+  .remembrance blockquote p { margin: 0 0 10px; }
+  .remembrance .byline { margin: 0; }
+  .remembrance .byline strong { color: var(--text); font-weight: 500; }
+  .group-intro { color: var(--muted); font-size: 0.95rem; margin: 0 0 14px; }
+  .group blockquote { padding-bottom: 12px; border-bottom: 1px solid var(--rule); margin-bottom: 14px; }
+  .group blockquote:last-child { border-bottom: none; padding-bottom: 0; margin-bottom: 0; }
+
+  /* Photos */
+  .year {
+    font-size: 1.3rem;
+    color: var(--muted);
+    margin: 22px 0 10px;
+  }
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  figure { margin: 0; }
+  .gallery img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: 50% 35%;
+    border-radius: 6px;
+    cursor: zoom-in;
+    background: rgba(61, 90, 128, 0.08);
+  }
+  figcaption { font-size: 0.82rem; color: var(--muted); margin-top: 6px; line-height: 1.35; }
+
+  /* Full-size photo viewer */
+  dialog {
+    border: none;
+    padding: 0;
+    background: transparent;
+    max-width: 100vw;
+    max-height: 100vh;
+    overflow: visible;
+  }
+  dialog::backdrop { background: rgba(20, 30, 45, 0.9); }
+  dialog img { max-width: 88vw; max-height: 82vh; display: block; margin: 0 auto; border-radius: 6px; cursor: pointer; }
+  dialog p { color: #eef2f7; text-align: center; margin: 10px 0 0; font-size: 0.95rem; }
+  dialog .todo { background: none; color: #ffe57a; padding: 0; }
+  .nav-btn, .close-btn {
+    position: fixed;
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .nav-btn { top: 50%; transform: translateY(-50%); }
+  .nav-btn.prev { left: 14px; }
+  .nav-btn.next { right: 14px; }
+  .close-btn { top: 14px; right: 14px; font-size: 1.3rem; }
+  .nav-btn:hover, .close-btn:hover { background: rgba(255, 255, 255, 0.25); }
+
+  /* Honoring Marsha */
+  .donations { list-style: none; padding: 0; margin: 12px 0 16px; }
   .donations li { margin: 0 0 14px; }
-  .donations li:last-child { margin-bottom: 0; }
   .donations a { font-weight: 500; }
   .donations .org { display: block; color: var(--muted); font-size: 0.95rem; }
+
+  footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--rule);
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
   @media (max-width: 600px) {
     main { padding-top: 40px; }
     header { flex-direction: column; gap: 20px; text-align: center; }
     h1 { font-size: 2.4rem; }
+    nav { gap: 4px 16px; font-size: 0.9rem; }
+    article { padding: 18px 18px; }
+    .gallery { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .nav-btn { top: auto; bottom: 14px; transform: none; }
   }
 </style>
 </head>
@@ -101,59 +246,227 @@
     <div>
       <p class="eyebrow">In loving memory of</p>
       <h1>Marsha Freeman</h1>
-      <p class="eyebrow">Nov. 25, 1946 – Dec. 9, 2026</p>
+      <p class="eyebrow">Nov. 25, 1946 &ndash; Dec. 9, 2026</p>
     </div>
   </header>
 
-<p>Marsha Freeman, a human rights lawyer who dedicated her career to improving the status of women in developing countries, passed away on December 9 in Mountain View, California, after a six-year battle with dementia. She was 80 years old.</p>
+  <nav>
+    <a href="#obituary">Obituary</a>
+    <a href="#eulogies">Family</a>
+    <a href="#remembrances">Colleagues</a>
+    <a href="#photos">Photos</a>
+    <a href="#honoring">Honoring Marsha</a>
+  </nav>
 
-<p>She is survived by her sister Alisa (Mark) Cohen-Stein of Skokie, IL; her son David (Torrey) Freeman of Los Altos, CA; her daughter Laura (Josh) Gordon of South Orange, NJ; and grandchildren Ellie Freeman, Phoebe Freeman, Hannah Gordon, and Myles Gordon.</p>
-
-<p><a href="https://hodroffepsteinmemorialchapels.com/obituaries/marsha-freeman">Click here for full obituary.</a></p>
-
-  <section>
-    <h2>Funeral</h2>
-    <p class="when">Monday, December 14, 12:00 pm CST</p>
-    <p class="where">
-      Minneapolis Jewish Cemetery<br>
-      <a href="https://www.google.com/maps/search/?api=1&amp;query=7032+Penn+Ave+S,+Richfield,+MN">7032 Penn Ave S., Richfield, MN</a>
-    </p>
-    <p class="zoom">Attend via Zoom: <a href="https://www.hodroffs.com/MarshaFreeman">hodroffs.com/MarshaFreeman</a></p>
+  <section id="obituary" class="obituary">
+    <p>Marsha Freeman, a human rights lawyer who dedicated her career to improving the status of women in developing countries, passed away on December 9, 2026, in Mountain View, California, after a six-year battle with dementia. She was 80 years old.</p>
+    <p>Marsha Aileen Cohen was born in Winnipeg, Canada in 1946 to Allan Cohen and Dorothy (Bernstein) Cohen. The family moved to Minneapolis when Marsha was four years old, and she lived her entire adult life in and around the Twin Cities. Marsha graduated from Minneapolis North High School in 1964 and summa cum laude from the University of Minnesota in 1968. She earned a Ph.D. in English from the University of Pennsylvania in 1975 and then went back to the University of Minnesota for a law degree, which she completed in 1976.</p>
+    <p>Marsha clerked for a U.S. district judge, practiced corporate and family law at large firms, and for a time even considered becoming a professional chef. However, she found her true professional calling in 1986, when she started working for International Women&rsquo;s Rights Action Watch (IWRAW), a network of scholars and activists whose goal was to promote recognition of women&rsquo;s human rights under the United Nations&rsquo; &ldquo;<a href="https://hrlibrary.umn.edu/instree/e1cedaw.htm">CEDAW</a>&rdquo; treaty. From her base at the University of Minnesota, Marsha led IWRAW in documenting and reporting to the United Nations on the status of women&rsquo;s human rights in more than 60 countries around the world.</p>
+    <p>This work of course involved a lot of travel, and Marsha visited more than 40 countries on all six inhabited continents, from Argentina to Zimbabwe. Highlights included the <a href="https://www.un.org/en/conferences/women/beijing1995">1995 World Conference on Women in Beijing</a>, helping to <a href="https://en.wikipedia.org/wiki/Attorney_General_of_Botswana_v._Unity_Dow">overturn Botswana&rsquo;s patriarchal citizenship law</a>, and publishing the <a href="https://www.amazon.com/Convention-Elimination-Discrimination-Optional-Protocol-dp-0192862812/dp/0192862812">definitive academic text on CEDAW</a> in collaboration with colleagues from Germany, Switzerland, Israel, and the UK. She also routinely served as an expert witness on international family law, helping asylum-seeking women fleeing violence in their home countries. It is a fitting coincidence that Marsha&rsquo;s birthday (November 25) has been designated by the United Nations as <a href="https://www.un.org/en/observances/ending-violence-against-women-day">International Day for the Elimination of Violence Against Women</a>.</p>
+    <p>Marsha married Harvey Finkelstein, an electrical engineer and computer consultant, in 1971. In a foreshadowing of Marsha&rsquo;s feminist work, the couple changed their name to Freeman later that year. Their son David was born in 1979 and their daughter Laura was born in 1983; both children attended <a href="https://www.blakeschool.org/">The Blake School</a> from kindergarten through 12th grade. They raised their children in Minnetonka, where Marsha was an active member of <a href="https://www.adathjeshurun.org/">Adath Synagogue</a>. Marsha and Harvey divorced in 2000 and she rejoined <a href="https://www.besyn.org/">Beth El Synagogue</a>, where she&rsquo;d grown up.</p>
+    <p>Marsha loved good food, nice clothes, VIP airline status, and cats. She met her final life partner, Larry Sanders, while rescuing a neighborhood cat, and when she moved to a California memory-care facility in 2023, her cats came with her.</p>
+    <p>Marsha is survived by her sister Alisa (Mark) Cohen-Stein of Skokie, IL; her son David (Torrey) Freeman of Los Altos, CA; her daughter Laura (Josh) Gordon of South Orange, NJ; and grandchildren Ellie Freeman, Phoebe Freeman, Hannah Gordon, and Myles Gordon.</p>
+    <p class="source">Also published by <a href="https://hodroffepsteinmemorialchapels.com/obituaries/marsha-freeman">Hodroff-Epstein Memorial Chapels</a>.</p>
   </section>
 
-  <section>
-    <h2>Minnesota Shiva</h2>
-    <p class="when">Monday, December 14, 2:00&ndash;6:00 pm CST</p>
-    <p class="note">Service at 4:00 pm</p>
-    <p class="where">
-      The Marsh<br>
-      <a href="https://www.google.com/maps/search/?api=1&amp;query=15000+Minnetonka+Blvd,+Minnetonka,+MN">15000 Minnetonka Blvd., Minnetonka, MN</a>
-    </p>
+  <section id="eulogies">
+    <h2>From Marsha's Family</h2>
+
+    <article>
+      <h3>David Freeman</h3>
+      <p class="byline">Marsha's son</p>
+      <p>Mom was born in Winnipeg, Manitoba. Her father Allan (aka &ldquo;Grandpop&rdquo;) moved the family to Minneapolis when she was four, and they often went back to Winnipeg to visit their Canadian relatives.</p>
+      <p>One time when returning to the United States, my grandparents showed their papers that said they were resident aliens. The immigration officer stuck his head in the back seat and asked, &ldquo;Are you an alien too, little girl?&rdquo;</p>
+      <p>Mom answered, &ldquo;No, I&rsquo;m Jewish.&rdquo;</p>
+      <p>I don&rsquo;t know if this story is apocryphal, but it does capture the essence of Marsha.</p>
+      <details>
+        <summary>Continue reading</summary>
+        <p>First, she was always on the move &ndash; she visited more than 50 countries in the course of her work and introduced me and Laura to the world (in business class of course).</p>
+        <p>Second, she always had something to say. If you&rsquo;re here, you probably heard her opine on many a topic. I would love for you to share your stories later today at the shiva. I&rsquo;m particularly looking forward to Torrey sharing Marsha&rsquo;s interpretation of the Passover dietary laws.</p>
+        <p>And finally, she was unapologetically Jewish. Everything she did was infused with Jewish values:</p>
+        <ul>
+          <li>We&rsquo;ve got education: when the funeral director asked, &ldquo;what was Marsha&rsquo;s highest level of education?&rdquo; our response was &ldquo;Which is higher, a Ph.D. or a Law degree?&rdquo; I absorbed the value of education so thoroughly that I stayed in school until I was 32 &ndash; two years longer than Mom.</li>
+          <li>We&rsquo;ve got &ldquo;chosenness&rdquo;: Mom thought &ndash; no knew &ndash; that she was special (and she let many a waiter or flight attendant know about it). She had supreme confidence that Laura and I would be best in the world at anything we put our minds to, and we absorbed that confidence and have worked to accomplish Big Things. (It was probably our dad who worked with us on humility.)</li>
+          <li>We&rsquo;ve got tikkun olam &ndash; &ldquo;healing/repairing the world&rdquo;: we watched (and sometimes got to tag along) as she devoted her career to improving the status of women around the world. She always introduced me and Laura to her friends and colleagues and explained what she was doing and how that work made a difference. When someone asked us &ldquo;what does your mom do,&rdquo; we were ready to rattle off, &ldquo;she&rsquo;s an international women&rsquo;s human rights lawyer.&rdquo; (Most people were content to leave it there.)</li>
+        </ul>
+        <p>These threads &ndash; being on the move, having something to say, and embodying Jewish values &ndash; came together in a single phrase that Mom repeated over and over, all around the world: &ldquo;Where are the women?&rdquo;</p>
+        <p>It&rsquo;s a simple phrase but it can apply in any context: watching TV, talking about politics, attending a business meeting. And it shaped Mom&rsquo;s &ndash; and my &ndash; world view.</p>
+        <ul>
+          <li>&ldquo;Where are the women?&rdquo; motivated Mom to become President of Minnesota Women Lawyers in the early &rsquo;80s, when women lawyers were so rare that her firm didn&rsquo;t have a maternity leave policy when I was born.</li>
+          <li>&ldquo;Where are the women?&rdquo; motivated Mom&rsquo;s work with the UN and her travels to Botswana, Malaysia, Moldova, Colombia, and many other places.</li>
+          <li>&ldquo;Where are the women?&rdquo; has influenced my own professional interactions. I work in the male-dominated world of Silicon Valley tech, and when I started most of the rooms I was in had zero or one woman. But I&rsquo;ve been inspired by my mom to ask the question out loud, to not be satisfied with half-answers, and to do my own little bit of tikkun olam &ndash; and things have gotten better. A couple of years ago I was in an &ldquo;engineering leads&rdquo; meeting for my team that was majority women. I screen-shotted the Zoom and I wanted to e-mail it to Mom, but by then she was no longer on email.</li>
+        </ul>
+        <p>So thank you, Mom. It was not always easy, but you inspired me and so many other people to learn, to ask hard questions, and to take action to make the world better.</p>
+      </details>
+    </article>
+
+    <!-- Hidden until the eulogy text arrives: remove "hidden" to show. -->
+    <article hidden>
+      <h3>Laura Gordon</h3>
+      <p class="byline">Marsha's daughter</p>
+      <p class="placeholder">[Laura&rsquo;s eulogy: the opening paragraph shows here, and the rest opens with &ldquo;Continue reading.&rdquo;]</p>
+    </article>
+
+    <article hidden>
+      <h3>Alisa Cohen-Stein</h3>
+      <p class="byline">Marsha's sister</p>
+      <p class="placeholder">[Alisa&rsquo;s eulogy.]</p>
+    </article>
   </section>
 
-  <section>
-    <h2>California Shiva</h2>
-    <p class="when">Tuesday, December 15, 5:00&ndash;8:00 pm PST</p>
-    <p class="note">Service at 6:30 pm</p>
-    <p class="where">
-      Congregation Beth Am<br>
-      <a href="https://www.google.com/maps/search/?api=1&amp;query=26790+Arastradero+Rd,+Los+Altos+Hills,+CA">26790 Arastradero Rd., Los Altos Hills, CA</a>
-    </p>
+  <section id="remembrances">
+    <h2>From Marsha's Colleagues</h2>
+
+    <article class="remembrance">
+      <blockquote>
+        <p>I always had the highest admiration for her and for her commitment to women&rsquo;s rights. I worked with her and Arvonne way back in the early days of CEDAW and then on the CEDAW Commentary. She was such a pleasure to be with and such a fount of knowledge.</p>
+      </blockquote>
+      <p class="byline">&mdash; <strong>Christine Chinkin</strong>, London School of Economics</p>
+    </article>
+
+    <article class="remembrance">
+      <blockquote>
+        <p>She was a trailblazer. You have much to be proud of and know she made a difference in the world.</p>
+        <p>The Human Rights Center continues her work to this day, and we honour her legacy still in our ongoing human rights work to defend the rights of women around the world.</p>
+      </blockquote>
+      <p class="byline">&mdash; <strong>Fionnuala N&iacute; Aol&aacute;in</strong>, Regents Professor, University of Minnesota Law School</p>
+    </article>
+
+    <article class="remembrance">
+      <blockquote>
+        <p>I have tears in my eyes.</p>
+        <p>I myself have been heading, for the past twenty-five years, the Rackman Center for the Advancement of the Status of Women at my university &ndash; a human rights center which your mom greatly appreciated and often supported me in advice &ndash; both on substantive issues as well as on strategy and on fundraising.</p>
+      </blockquote>
+      <p class="byline">&mdash; <strong>Ruth Halperin-Kaddari</strong>, Bar-Ilan University; former Vice-President, UN CEDAW Committee</p>
+    </article>
+
+    <article class="remembrance">
+      <blockquote>
+        <p>I had the pleasure of meeting your mother, Marsha, when she came to visit the CEDAW Committee in Geneva, and Ruth Halperin-Kaddari introduced us. This led to a lively cooperation in the course of the years.</p>
+        <p>I greatly enjoyed working with Marsha and benefitted from her knowledge, wisdom and sense of humour. When we were embarking on the second edition of the CEDAW Commentary, Marsha was deeply involved in the brainstorming that enabled this project, in end of 2018 and 2019.</p>
+        <p>Marsha has done so much for the causes she believed in and has been instrumental in promoting gender equality and therefore social justice. I am among the very many people in many countries who remember her fondly and with gratitude.</p>
+      </blockquote>
+      <p class="byline">&mdash; <strong>Patricia Schulz</strong>, Geneva</p>
+    </article>
+
+    <article class="remembrance">
+      <blockquote>
+        <p>I&rsquo;ve been thinking of the times I shared with Marsha &ndash; when I first met her in Arvonne Fraser&rsquo;s office at the Humphrey School, when we had IWRAW conferences in New York, when I visited her house in Minnetonka with our colleagues of women&rsquo;s NGOs from around the world, when she visited Tokyo just in time for cherry blossom, when we had a workshop for a book project in Berlin, and so on. She was such an energetic woman and cheerful, encouraging person &ndash; I miss her a lot and I&rsquo;m sure many people feel the same.</p>
+        <p>She was always very proud of you both.</p>
+      </blockquote>
+      <p class="byline">&mdash; <strong>Miho Omi</strong>, Kanagawa University, Yokohama, Japan</p>
+    </article>
+
+    <article class="remembrance">
+      <blockquote>
+        <p>Although I never had the opportunity to work directly with your mother, I did know her and remember her as such a sweet and kind person.</p>
+      </blockquote>
+      <p class="byline">&mdash; <strong>Christa Daszkiewicz</strong>, University of Minnesota Law School</p>
+    </article>
+
+    <article class="remembrance group">
+      <p class="group-intro">Shared by current and former members of the UN CEDAW Committee when they learned of Marsha&rsquo;s death:</p>
+      <blockquote>
+        <p>Marsha was a very dear friend with whom I had the privilege to work since 1994 during the Prep regional conference for Africa in Dakar in 1994 ahead of the Beijing World Conference. Her contribution to the CEDAW Committee goes way back before GR 29. It was her genius idea to submit shadow reports to the CEDAW Committee known in the early days as IWRAW to CEDAW. Her legacy will live forever.</p>
+      </blockquote>
+      <blockquote>
+        <p>Those of us who were in the Committee in its New York days all have very fond memories of her. She will be remembered as a committed defender of women&rsquo;s rights and a major supporter of CEDAW in the US and beyond.</p>
+      </blockquote>
+      <blockquote>
+        <p>I remember our 2018 discussion with her, Ruth, and Beate when Ruth invited me to join them on the second edition of the CEDAW Commentary. Marsha was such a wonderful human being and women&rsquo;s rights advocate. May her commitment and actions continue to inspire us and many others.</p>
+      </blockquote>
+      <blockquote>
+        <p>I remember Marsha&rsquo;s visit to CEDAW in 2018! I asked her then about using Art. 13 more expansively to address issues of tax justice, austerity measures, corruption, illicit financial flows, etc. It was a productive conversation! May her life&rsquo;s work &amp; legacy continue to light our way.</p>
+      </blockquote>
+      <blockquote>
+        <p>Marsha Freeman&rsquo;s passing is a profound loss to the international human rights community. We honor her enduring legacy.</p>
+      </blockquote>
+    </article>
   </section>
 
-  <section>
-    <h2>New Jersey Shiva</h2>
-    <p class="when">Sunday, December 20, 1:00&ndash;4:00 pm EST</p>
-    <p class="note">Service at 3:30 pm</p>
-    <p class="where">
-      The home of Laura and Josh Gordon<br>
-      <a href="https://www.google.com/maps/search/?api=1&amp;query=290+Western+Drive+N,+South+Orange,+NJ">290 Western Drive N., South Orange, NJ</a>
-    </p>
+  <section id="photos">
+    <h2>Photos</h2>
+      <h3 class="year">2010</h3>
+      <div class="gallery">
+        <figure><img src="images/marsha/thumbs/img-0044.jpg" data-full="images/marsha/img-0044.jpg" alt="Photo: January 10, 2010, Tripoli, Libya" loading="lazy"><figcaption>January 10, 2010<br>Tripoli, Libya</figcaption></figure>
+        <figure><img src="images/marsha/thumbs/img-0068.jpg" data-full="images/marsha/img-0068.jpg" alt="Photo: January 11, 2010, Tripoli, Libya" loading="lazy"><figcaption>January 11, 2010<br>Tripoli, Libya</figcaption></figure>
+        <figure><img src="images/marsha/thumbs/img-0070.jpg" data-full="images/marsha/img-0070.jpg" alt="Photo: January 11, 2010, Tripoli, Libya" loading="lazy"><figcaption>January 11, 2010<br>Tripoli, Libya</figcaption></figure>
+        <figure><img src="images/marsha/thumbs/img-0121.jpg" data-full="images/marsha/img-0121.jpg" alt="Photo: January 19, 2010" loading="lazy"><figcaption>January 19, 2010</figcaption></figure>
+        <figure><img src="images/marsha/thumbs/img-0231.jpg" data-full="images/marsha/img-0231.jpg" alt="Photo: March 12, 2010, Philadelphia, PA" loading="lazy"><figcaption>March 12, 2010<br>Philadelphia, PA</figcaption></figure>
+        <figure><img src="images/marsha/thumbs/img-0261.jpg" data-full="images/marsha/img-0261.jpg" alt="Photo: March 13, 2010, Philadelphia, PA" loading="lazy"><figcaption>March 13, 2010<br>Philadelphia, PA</figcaption></figure>
+        <figure><img src="images/marsha/thumbs/the-signing-wedding.jpg" data-full="images/marsha/the-signing-wedding.jpg" alt="Photo: March 13, 2010, Philadelphia, PA" loading="lazy"><figcaption>March 13, 2010<br>Philadelphia, PA</figcaption></figure>
+        <figure><img src="images/marsha/thumbs/img-0315.jpg" data-full="images/marsha/img-0315.jpg" alt="Photo: April 19, 2010, Minnetonka, MN" loading="lazy"><figcaption>April 19, 2010<br>Minnetonka, MN</figcaption></figure>
+        <figure><img src="images/marsha/thumbs/img-0357.jpg" data-full="images/marsha/img-0357.jpg" alt="Photo: June 13, 2010" loading="lazy"><figcaption>June 13, 2010</figcaption></figure>
+        <figure><img src="images/marsha/thumbs/img-0390.jpg" data-full="images/marsha/img-0390.jpg" alt="Photo: July 1, 2010, Switzerland" loading="lazy"><figcaption>July 1, 2010<br>Switzerland</figcaption></figure>
+        <figure><img src="images/marsha/thumbs/img-0440.jpg" data-full="images/marsha/img-0440.jpg" alt="Photo: July 3, 2010, Switzerland" loading="lazy"><figcaption>July 3, 2010<br>Switzerland</figcaption></figure>
+        <figure><img src="images/marsha/thumbs/img-0449.jpg" data-full="images/marsha/img-0449.jpg" alt="Photo: July 3, 2010, Lake Geneva, Switzerland" loading="lazy"><figcaption>July 3, 2010<br>Lake Geneva, Switzerland</figcaption></figure>
+        <figure><img src="images/marsha/thumbs/img-0494.jpg" data-full="images/marsha/img-0494.jpg" alt="Photo: July 7, 2010" loading="lazy"><figcaption>July 7, 2010</figcaption></figure>
+        <figure><img src="images/marsha/thumbs/img-0704.jpg" data-full="images/marsha/img-0704.jpg" alt="Photo: November 25, 2010, Oakland, CA" loading="lazy"><figcaption>November 25, 2010<br>Oakland, CA</figcaption></figure>
+      </div>
+      <h3 class="year">2011</h3>
+      <div class="gallery">
+        <figure><img src="images/marsha/thumbs/img-0845.jpg" data-full="images/marsha/img-0845.jpg" alt="Photo: January 8, 2011, Palo Alto, CA" loading="lazy"><figcaption>January 8, 2011<br>Palo Alto, CA</figcaption></figure>
+        <figure><img src="images/marsha/thumbs/img-0873.jpg" data-full="images/marsha/img-0873.jpg" alt="Photo: January 11, 2011, Minnetonka, MN" loading="lazy"><figcaption>January 11, 2011<br>Minnetonka, MN</figcaption></figure>
+        <figure><img src="images/marsha/thumbs/img-0941.jpg" data-full="images/marsha/img-0941.jpg" alt="Photo: February 13, 2011, Palo Alto, CA" loading="lazy"><figcaption>February 13, 2011<br>Palo Alto, CA</figcaption></figure>
+        <figure><img src="images/marsha/thumbs/img-0943.jpg" data-full="images/marsha/img-0943.jpg" alt="Photo: February 13, 2011, Palo Alto, CA" loading="lazy"><figcaption>February 13, 2011<br>Palo Alto, CA</figcaption></figure>
+        <figure><img src="images/marsha/thumbs/img-1143.jpg" data-full="images/marsha/img-1143.jpg" alt="Photo: May 27, 2011, Minnetonka, MN" loading="lazy"><figcaption>May 27, 2011<br>Minnetonka, MN</figcaption></figure>
+        <figure><img src="images/marsha/thumbs/img-1147.jpg" data-full="images/marsha/img-1147.jpg" alt="Photo: May 27, 2011, Minnetonka, MN" loading="lazy"><figcaption>May 27, 2011<br>Minnetonka, MN</figcaption></figure>
+        <figure><img src="images/marsha/thumbs/img-1152.jpg" data-full="images/marsha/img-1152.jpg" alt="Photo: May 27, 2011, Minnetonka, MN" loading="lazy"><figcaption>May 27, 2011<br>Minnetonka, MN</figcaption></figure>
+        <figure><img src="images/marsha/thumbs/reading-to-ellie-9-24.jpg" data-full="images/marsha/reading-to-ellie-9-24.jpg" alt="Photo: September 24, 2011, Corona, CA" loading="lazy"><figcaption>September 24, 2011<br>Corona, CA</figcaption></figure>
+        <figure><img src="images/marsha/thumbs/img-1296.jpg" data-full="images/marsha/img-1296.jpg" alt="Photo: September 25, 2011, Corona, CA" loading="lazy"><figcaption>September 25, 2011<br>Corona, CA</figcaption></figure>
+        <figure><img src="images/marsha/thumbs/img-1323.jpg" data-full="images/marsha/img-1323.jpg" alt="Photo: September 25, 2011, Corona, CA" loading="lazy"><figcaption>September 25, 2011<br>Corona, CA</figcaption></figure>
+        <figure><img src="images/marsha/thumbs/img-1351.jpg" data-full="images/marsha/img-1351.jpg" alt="Photo: September 25, 2011, Corona, CA" loading="lazy"><figcaption>September 25, 2011<br>Corona, CA</figcaption></figure>
+        <figure><img src="images/marsha/thumbs/img-1376.jpg" data-full="images/marsha/img-1376.jpg" alt="Photo: September 25, 2011, Corona, CA" loading="lazy"><figcaption>September 25, 2011<br>Corona, CA</figcaption></figure>
+        <figure><img src="images/marsha/thumbs/img-1418.jpg" data-full="images/marsha/img-1418.jpg" alt="Photo: October 29, 2011, Grand Canyon, AZ" loading="lazy"><figcaption>October 29, 2011<br>Grand Canyon, AZ</figcaption></figure>
+        <figure><img src="images/marsha/thumbs/img-1440.jpg" data-full="images/marsha/img-1440.jpg" alt="Photo: November 25, 2011, Minnetonka, MN" loading="lazy"><figcaption>November 25, 2011<br>Minnetonka, MN</figcaption></figure>
+        <figure><img src="images/marsha/thumbs/img-1457.jpg" data-full="images/marsha/img-1457.jpg" alt="Photo: November 25, 2011, Minnetonka, MN" loading="lazy"><figcaption>November 25, 2011<br>Minnetonka, MN</figcaption></figure>
+        <figure><img src="images/marsha/thumbs/img-0032.jpg" data-full="images/marsha/img-0032.jpg" alt="Photo: December 1, 2011, En route to Sydney, Australia" loading="lazy"><figcaption>December 1, 2011<br>En route to Sydney, Australia</figcaption></figure>
+        <figure><img src="images/marsha/thumbs/img-0048.jpg" data-full="images/marsha/img-0048.jpg" alt="Photo: December 3, 2011, Sydney, Australia" loading="lazy"><figcaption>December 3, 2011<br>Sydney, Australia</figcaption></figure>
+        <figure><img src="images/marsha/thumbs/img-6201.jpg" data-full="images/marsha/img-6201.jpg" alt="Photo: December 12, 2011, Great Barrier Reef, Australia" loading="lazy"><figcaption>December 12, 2011<br>Great Barrier Reef, Australia</figcaption></figure>
+      </div>
+      <h3 class="year">2012</h3>
+      <div class="gallery">
+        <figure><img src="images/marsha/thumbs/img-1757.jpg" data-full="images/marsha/img-1757.jpg" alt="Photo: November 7, 2012, Minnetonka, MN" loading="lazy"><figcaption>November 7, 2012<br>Minnetonka, MN</figcaption></figure>
+        <figure><img src="images/marsha/thumbs/img-1869.jpg" data-full="images/marsha/img-1869.jpg" alt="Photo: December 26, 2012, Israel" loading="lazy"><figcaption>December 26, 2012<br>Israel</figcaption></figure>
+      </div>
+      <h3 class="year">2013</h3>
+      <div class="gallery">
+        <figure><img src="images/marsha/thumbs/img-1964.jpg" data-full="images/marsha/img-1964.jpg" alt="Photo: January 2, 2013, Jerusalem, Israel" loading="lazy"><figcaption>January 2, 2013<br>Jerusalem, Israel</figcaption></figure>
+        <figure><img src="images/marsha/thumbs/img-1966.jpg" data-full="images/marsha/img-1966.jpg" alt="Photo: January 2, 2013, Jerusalem, Israel" loading="lazy"><figcaption>January 2, 2013<br>Jerusalem, Israel</figcaption></figure>
+        <figure><img src="images/marsha/thumbs/img-2087.jpg" data-full="images/marsha/img-2087.jpg" alt="Photo: June 23, 2013, Lake Tahoe, CA" loading="lazy"><figcaption>June 23, 2013<br>Lake Tahoe, CA</figcaption></figure>
+        <figure><img src="images/marsha/thumbs/img-2092.jpg" data-full="images/marsha/img-2092.jpg" alt="Photo: June 23, 2013, Lake Tahoe, CA" loading="lazy"><figcaption>June 23, 2013<br>Lake Tahoe, CA</figcaption></figure>
+        <figure><img src="images/marsha/thumbs/img-2100.jpg" data-full="images/marsha/img-2100.jpg" alt="Photo: October 23, 2013, Minnetonka, MN" loading="lazy"><figcaption>October 23, 2013<br>Minnetonka, MN</figcaption></figure>
+        <figure><img src="images/marsha/thumbs/img-2125.jpg" data-full="images/marsha/img-2125.jpg" alt="Photo: November 27, 2013, Taipei, Taiwan" loading="lazy"><figcaption>November 27, 2013<br>Taipei, Taiwan</figcaption></figure>
+        <figure><img src="images/marsha/thumbs/img-2136.jpg" data-full="images/marsha/img-2136.jpg" alt="Photo: November 27, 2013, Taipei, Taiwan" loading="lazy"><figcaption>November 27, 2013<br>Taipei, Taiwan</figcaption></figure>
+        <figure><img src="images/marsha/thumbs/img-2137.jpg" data-full="images/marsha/img-2137.jpg" alt="Photo: November 27, 2013, Taipei, Taiwan" loading="lazy"><figcaption>November 27, 2013<br>Taipei, Taiwan</figcaption></figure>
+        <figure><img src="images/marsha/thumbs/moi.jpg" data-full="images/marsha/moi.jpg" alt="Photo: November 27, 2013, Taipei, Taiwan" loading="lazy"><figcaption>November 27, 2013<br>Taipei, Taiwan</figcaption></figure>
+        <figure><img src="images/marsha/thumbs/thomas-and-me.jpg" data-full="images/marsha/thomas-and-me.jpg" alt="Photo: November 27, 2013, Taipei, Taiwan" loading="lazy"><figcaption>November 27, 2013<br>Taipei, Taiwan</figcaption></figure>
+        <figure><img src="images/marsha/thumbs/img-2141.jpg" data-full="images/marsha/img-2141.jpg" alt="Photo: November 27, 2013, Taipei, Taiwan" loading="lazy"><figcaption>November 27, 2013<br>Taipei, Taiwan</figcaption></figure>
+        <figure><img src="images/marsha/thumbs/img-2166.jpg" data-full="images/marsha/img-2166.jpg" alt="Photo: December 15, 2013, Mountain View, CA" loading="lazy"><figcaption>December 15, 2013<br>Mountain View, CA</figcaption></figure>
+      </div>
+      <h3 class="year">2014</h3>
+      <div class="gallery">
+        <figure><img src="images/marsha/thumbs/img-2237.jpg" data-full="images/marsha/img-2237.jpg" alt="Photo: February 19, 2014, Minnetonka, MN" loading="lazy"><figcaption>February 19, 2014<br>Minnetonka, MN</figcaption></figure>
+        <figure><img src="images/marsha/thumbs/img-2243.jpg" data-full="images/marsha/img-2243.jpg" alt="Photo: February 20, 2014, Minnetonka, MN" loading="lazy"><figcaption>February 20, 2014<br>Minnetonka, MN</figcaption></figure>
+        <figure><img src="images/marsha/thumbs/img-2258.jpg" data-full="images/marsha/img-2258.jpg" alt="Photo: April 7, 2014, Medellín, Colombia" loading="lazy"><figcaption>April 7, 2014<br>Medellín, Colombia</figcaption></figure>
+        <figure><img src="images/marsha/thumbs/img-2270.jpg" data-full="images/marsha/img-2270.jpg" alt="Photo: April 7, 2014, Medellín, Colombia" loading="lazy"><figcaption>April 7, 2014<br>Medellín, Colombia</figcaption></figure>
+        <figure><img src="images/marsha/thumbs/img-2292.jpg" data-full="images/marsha/img-2292.jpg" alt="Photo: April 10, 2014, Medellín, Colombia" loading="lazy"><figcaption>April 10, 2014<br>Medellín, Colombia</figcaption></figure>
+        <figure><img src="images/marsha/thumbs/img-2329.jpg" data-full="images/marsha/img-2329.jpg" alt="Photo: April 10, 2014, Medellín, Colombia" loading="lazy"><figcaption>April 10, 2014<br>Medellín, Colombia</figcaption></figure>
+        <figure><img src="images/marsha/thumbs/img-2330.jpg" data-full="images/marsha/img-2330.jpg" alt="Photo: April 10, 2014, Medellín, Colombia" loading="lazy"><figcaption>April 10, 2014<br>Medellín, Colombia</figcaption></figure>
+        <figure><img src="images/marsha/thumbs/img-2355.jpg" data-full="images/marsha/img-2355.jpg" alt="Photo: April 10, 2014, Medellín, Colombia" loading="lazy"><figcaption>April 10, 2014<br>Medellín, Colombia</figcaption></figure>
+        <figure><img src="images/marsha/thumbs/img-2409.jpg" data-full="images/marsha/img-2409.jpg" alt="Photo: May 20, 2014, Minneapolis, MN" loading="lazy"><figcaption>May 20, 2014<br>Minneapolis, MN</figcaption></figure>
+        <figure><img src="images/marsha/thumbs/img-2430.jpg" data-full="images/marsha/img-2430.jpg" alt="Photo: May 20, 2014, Minneapolis, MN" loading="lazy"><figcaption>May 20, 2014<br>Minneapolis, MN</figcaption></figure>
+        <figure><img src="images/marsha/thumbs/img-2431.jpg" data-full="images/marsha/img-2431.jpg" alt="Photo: May 20, 2014, Minneapolis, MN" loading="lazy"><figcaption>May 20, 2014<br>Minneapolis, MN</figcaption></figure>
+        <figure><img src="images/marsha/thumbs/img-2442.jpg" data-full="images/marsha/img-2442.jpg" alt="Photo: June 25, 2014, Taipei, Taiwan" loading="lazy"><figcaption>June 25, 2014<br>Taipei, Taiwan</figcaption></figure>
+        <figure><img src="images/marsha/thumbs/img-2467.jpg" data-full="images/marsha/img-2467.jpg" alt="Photo: June 25, 2014, Taipei, Taiwan" loading="lazy"><figcaption>June 25, 2014<br>Taipei, Taiwan</figcaption></figure>
+        <figure><img src="images/marsha/thumbs/img-2470.jpg" data-full="images/marsha/img-2470.jpg" alt="Photo: June 25, 2014, Taipei, Taiwan" loading="lazy"><figcaption>June 25, 2014<br>Taipei, Taiwan</figcaption></figure>
+        <figure><img src="images/marsha/thumbs/phoebe-naming.jpg" data-full="images/marsha/phoebe-naming.jpg" alt="Photo: August 3, 2014, Mountain View, CA" loading="lazy"><figcaption>August 3, 2014<br>Mountain View, CA</figcaption></figure>
+      </div>
   </section>
 
-  <section>
-    <h2>Donations in Marsha's Honor</h2>
-    <p class="intro">In lieu of flowers, please consider making a donation to one of the following organizations:</p>
+  <section id="honoring">
+    <h2>Honoring Marsha</h2>
+    <p>Donations in Marsha&rsquo;s memory may be made to:</p>
     <ul class="donations">
       <li>
         <a href="https://makingagift.umn.edu/give/fund.html?id=23458">Weissbrodt Human Rights Fund</a>
@@ -168,12 +481,52 @@
         <span class="org">United Nations</span>
       </li>
     </ul>
+    <p>We would love to hear your memories of Marsha. You can send them, along with any photos, to <a href="mailto:marsha.a.freeman.umn@gmail.com">marsha.a.freeman.umn@gmail.com</a>.</p>
   </section>
 
-  <section>
-    <h2>Contact</h2>
-    <p class="intro">We would love to hear your memories of Marsha even if you're unable to attend any of the in-person events. You can send them to <a href="mailto:marsha.a.freeman.umn@gmail.com">marsha.a.freeman.umn@gmail.com</a>.</p>
-  </section>
+  <!-- <footer>
+    Marsha was laid to rest on December 14, 2026, at Minneapolis Jewish Cemetery.
+  </footer> -->
+  <footer>
+    <p class="blessing">May her memory be a blessing<span class="sep">&middot;</span><bdi lang="he" class="hebrew">זכרונה לברכה</bdi></p>
+  </footer>
 </main>
+
+<dialog id="viewer" aria-label="Photo viewer">
+  <img src="" alt="">
+  <p></p>
+  <button class="nav-btn prev" aria-label="Previous photo">&lsaquo;</button>
+  <button class="nav-btn next" aria-label="Next photo">&rsaquo;</button>
+  <button class="close-btn" aria-label="Close">&times;</button>
+</dialog>
+<script>
+  // Photo viewer: click a photo to open it full-size. Arrow keys or the side
+  // buttons step through the photos; Esc, the close button, or a click on the
+  // dark backdrop closes it.
+  const viewer = document.getElementById('viewer');
+  const viewerImg = viewer.querySelector('img');
+  const viewerCap = viewer.querySelector('p');
+  const photos = [...document.querySelectorAll('.gallery img')];
+  let current = 0;
+  function show(i) {
+    current = (i + photos.length) % photos.length;
+    const img = photos[current];
+    viewerImg.src = img.dataset.full;
+    viewerImg.alt = img.alt;
+    viewerCap.innerHTML = img.nextElementSibling.innerHTML.replace('<br>', ' &middot; ');
+    if (!viewer.open) viewer.showModal();
+  }
+  photos.forEach((img, i) => img.addEventListener('click', () => show(i)));
+  viewer.querySelector('.prev').addEventListener('click', () => show(current - 1));
+  viewer.querySelector('.next').addEventListener('click', () => show(current + 1));
+  viewer.querySelector('.close-btn').addEventListener('click', () => viewer.close());
+  viewerImg.addEventListener('click', () => show(current + 1));
+  viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
+  document.addEventListener('keydown', e => {
+    if (!viewer.open) return;
+    if (e.key === 'ArrowLeft') show(current - 1);
+    if (e.key === 'ArrowRight') show(current + 1);
+  });
+</script>
 </body>
 </html>
