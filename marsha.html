@@ -195,6 +195,29 @@
   }
   .more::after { content: " \2192"; }
   .more[hidden] { display: none; }
+  .year-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0;
+    background: none;
+    border: none;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+  .year-toggle:disabled { cursor: default; }
+  .year-toggle:disabled .chev { display: none; }
+  .chev {
+    width: 7px;
+    height: 7px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(-45deg);   /* points right: collapsed */
+    transition: transform 0.15s;
+  }
+  .year-toggle[aria-expanded="true"] .chev { transform: translateY(-2px) rotate(45deg); }   /* points down */
+  .year-toggle:not(:disabled):hover { color: var(--link); }
 
   /* Full-size photo viewer */
   dialog {
@@ -411,43 +434,104 @@
 
   <section id="photos">
     <h2>Photos</h2>
-    <h3 class="year">Earlier years</h3>
+    <h3 class="year">Early years</h3>
     <div class="gallery">
       <figure><img src="images/marsha/thumbs/img-2447.jpg" data-full="images/marsha/img-2447.jpg" alt="Photo: c. 1948" loading="lazy"><figcaption>c. 1948</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-4066.jpg" data-full="images/marsha/img-4066.jpg" alt="Photo from the family albums" loading="lazy"></figure>
       <figure><img src="images/marsha/thumbs/img-2438.jpg" data-full="images/marsha/img-2438.jpg" alt="Photo: 1964, High school senior photo" loading="lazy"><figcaption>1964<br>High school senior photo</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-2445.jpg" data-full="images/marsha/img-2445.jpg" alt="Photo from the family albums" loading="lazy"></figure>
+      <figure><img src="images/marsha/thumbs/img-3254.jpg" data-full="images/marsha/img-3254.jpg" alt="Photo: 1970s" loading="lazy"><figcaption>1970s</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-2502.jpg" data-full="images/marsha/img-2502.jpg" alt="Photo: 1979" loading="lazy"><figcaption>1979</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-2505.jpg" data-full="images/marsha/img-2505.jpg" alt="Photo: 1979" loading="lazy"><figcaption>1979</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-2506.jpg" data-full="images/marsha/img-2506.jpg" alt="Photo: 1979" loading="lazy"><figcaption>1979</figcaption></figure>
+    </div>
+    <button type="button" class="more" hidden>More from the early years</button>
+    <h3 class="year">Babies</h3>
+    <div class="gallery">
+      <figure><img src="images/marsha/thumbs/img-2503.jpg" data-full="images/marsha/img-2503.jpg" alt="Photo: 1979" loading="lazy"><figcaption>1979</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-2507.jpg" data-full="images/marsha/img-2507.jpg" alt="Photo: 1980" loading="lazy"><figcaption>1980</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-2509.jpg" data-full="images/marsha/img-2509.jpg" alt="Photo: 1980" loading="lazy"><figcaption>1980</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-2510.jpg" data-full="images/marsha/img-2510.jpg" alt="Photo: 1980" loading="lazy"><figcaption>1980</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-2511.jpg" data-full="images/marsha/img-2511.jpg" alt="Photo: 1980" loading="lazy"><figcaption>1980</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-2512.jpg" data-full="images/marsha/img-2512.jpg" alt="Photo: 1981" loading="lazy"><figcaption>1981</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-2513.jpg" data-full="images/marsha/img-2513.jpg" alt="Photo: 1981" loading="lazy"><figcaption>1981</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-2514.jpg" data-full="images/marsha/img-2514.jpg" alt="Photo: 1981" loading="lazy"><figcaption>1981</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-2515.jpg" data-full="images/marsha/img-2515.jpg" alt="Photo: 1981" loading="lazy"><figcaption>1981</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-2516.jpg" data-full="images/marsha/img-2516.jpg" alt="Photo: 1982" loading="lazy"><figcaption>1982</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-2517.jpg" data-full="images/marsha/img-2517.jpg" alt="Photo: 1982" loading="lazy"><figcaption>1982</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-2518.jpg" data-full="images/marsha/img-2518.jpg" alt="Photo: 1983" loading="lazy"><figcaption>1983</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-2520.jpg" data-full="images/marsha/img-2520.jpg" alt="Photo: 1984" loading="lazy"><figcaption>1984</figcaption></figure>
+    </div>
+    <button type="button" class="more" hidden>More of the baby years</button>
+    <h3 class="year">Raising kids</h3>
+    <div class="gallery">
+      <figure><img src="images/marsha/thumbs/img-2440.jpg" data-full="images/marsha/img-2440.jpg" alt="Photo: c. 1987" loading="lazy"><figcaption>c. 1987</figcaption></figure>
       <figure><img src="images/marsha/thumbs/img-2446.jpg" data-full="images/marsha/img-2446.jpg" alt="Photo: 1989, Rebecca’s bat mitzvah, San Diego, CA" loading="lazy"><figcaption>1989<br>Rebecca’s bat mitzvah, San Diego, CA</figcaption></figure>
-      <figure><img src="images/marsha/thumbs/img-2440.jpg" data-full="images/marsha/img-2440.jpg" alt="Photo from the family albums" loading="lazy"></figure>
-      <figure><img src="images/marsha/thumbs/img-2442-print.jpg" data-full="images/marsha/img-2442-print.jpg" alt="Photo from the family albums" loading="lazy"></figure>
-      <figure><img src="images/marsha/thumbs/img-2461.jpg" data-full="images/marsha/img-2461.jpg" alt="Photo from the family albums" loading="lazy"></figure>
+      <figure><img src="images/marsha/thumbs/img-2441.jpg" data-full="images/marsha/img-2441.jpg" alt="Photo: 1991" loading="lazy"><figcaption>1991</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-2442-print.jpg" data-full="images/marsha/img-2442-print.jpg" alt="Photo: 1992" loading="lazy"><figcaption>1992</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-2461.jpg" data-full="images/marsha/img-2461.jpg" alt="Photo: c. 1993" loading="lazy"><figcaption>c. 1993</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-2464.jpg" data-full="images/marsha/img-2464.jpg" alt="Photo from the family albums" loading="lazy"></figure>
+      <figure><img src="images/marsha/thumbs/print-bimah.jpg" data-full="images/marsha/print-bimah.jpg" alt="Photo: October 1996, Minnetonka, MN" loading="lazy"><figcaption>October 1996<br>Minnetonka, MN</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-2497.jpg" data-full="images/marsha/img-2497.jpg" alt="Photo: June 24, 2001, Switzerland" loading="lazy"><figcaption>June 24, 2001<br>Switzerland</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-2499.jpg" data-full="images/marsha/img-2499.jpg" alt="Photo: June 2002, Cambridge, MA" loading="lazy"><figcaption>June 2002<br>Cambridge, MA</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-2498.jpg" data-full="images/marsha/img-2498.jpg" alt="Photo: June 2002, Cambridge, MA" loading="lazy"><figcaption>June 2002<br>Cambridge, MA</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-2501.jpg" data-full="images/marsha/img-2501.jpg" alt="Photo: February 16, 2003, Chicago, IL" loading="lazy"><figcaption>February 16, 2003<br>Chicago, IL</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-2500.jpg" data-full="images/marsha/img-2500.jpg" alt="Photo: February 16, 2003, Chicago, IL" loading="lazy"><figcaption>February 16, 2003<br>Chicago, IL</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-2459.jpg" data-full="images/marsha/img-2459.jpg" alt="Photo: 2000s, Minnetonka, MN" loading="lazy"><figcaption>2000s<br>Minnetonka, MN</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-2496.jpg" data-full="images/marsha/img-2496.jpg" alt="Photo: December 29, 2005, Minnetonka, MN" loading="lazy"><figcaption>December 29, 2005<br>Minnetonka, MN</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-2439.jpg" data-full="images/marsha/img-2439.jpg" alt="Photo: Passover 2006, Minnetonka, MN" loading="lazy"><figcaption>Passover 2006<br>Minnetonka, MN</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-4345.jpg" data-full="images/marsha/img-4345.jpg" alt="Photo: June 14, 2006" loading="lazy"><figcaption>June 14, 2006</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-2460.jpg" data-full="images/marsha/img-2460.jpg" alt="Photo: June 2006, Philadelphia, PA" loading="lazy"><figcaption>June 2006<br>Philadelphia, PA</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-2410.jpg" data-full="images/marsha/img-2410.jpg" alt="Photo from the family albums" loading="lazy"></figure>
+      <figure><img src="images/marsha/thumbs/img-5902.jpg" data-full="images/marsha/img-5902.jpg" alt="Photo: May 30, 2008, Berkeley, CA" loading="lazy"><figcaption>May 30, 2008<br>Berkeley, CA</figcaption></figure>
+    </div>
+    <button type="button" class="more" hidden>More from raising kids</button>
+    <h3 class="year">Work</h3>
+    <div class="gallery">
+      <figure><img src="images/marsha/thumbs/img-2452.jpg" data-full="images/marsha/img-2452.jpg" alt="Photo from the family albums" loading="lazy"></figure>
       <figure><img src="images/marsha/thumbs/img-2444.jpg" data-full="images/marsha/img-2444.jpg" alt="Photo from the family albums" loading="lazy"></figure>
       <figure><img src="images/marsha/thumbs/img-2449.jpg" data-full="images/marsha/img-2449.jpg" alt="Photo from the family albums" loading="lazy"></figure>
       <figure><img src="images/marsha/thumbs/img-2450.jpg" data-full="images/marsha/img-2450.jpg" alt="Photo from the family albums" loading="lazy"></figure>
-      <figure><img src="images/marsha/thumbs/img-2464.jpg" data-full="images/marsha/img-2464.jpg" alt="Photo from the family albums" loading="lazy"></figure>
-      <figure><img src="images/marsha/thumbs/img-2439.jpg" data-full="images/marsha/img-2439.jpg" alt="Photo: Passover 2006, Minnetonka, MN" loading="lazy"><figcaption>Passover 2006<br>Minnetonka, MN</figcaption></figure>
-      <figure><img src="images/marsha/thumbs/img-2452.jpg" data-full="images/marsha/img-2452.jpg" alt="Photo from the family albums" loading="lazy"></figure>
-    </div>
-    <button type="button" class="more" hidden>More from earlier years</button>
-    <h3 class="year">2010</h3>
-    <div class="gallery">
       <figure><img src="images/marsha/thumbs/img-0044.jpg" data-full="images/marsha/img-0044.jpg" alt="Photo: January 10, 2010, Tripoli, Libya" loading="lazy"><figcaption>January 10, 2010<br>Tripoli, Libya</figcaption></figure>
       <figure><img src="images/marsha/thumbs/img-0068.jpg" data-full="images/marsha/img-0068.jpg" alt="Photo: January 11, 2010, Tripoli, Libya" loading="lazy"><figcaption>January 11, 2010<br>Tripoli, Libya</figcaption></figure>
       <figure><img src="images/marsha/thumbs/img-0070.jpg" data-full="images/marsha/img-0070.jpg" alt="Photo: January 11, 2010, Tripoli, Libya" loading="lazy"><figcaption>January 11, 2010<br>Tripoli, Libya</figcaption></figure>
       <figure><img src="images/marsha/thumbs/img-0121.jpg" data-full="images/marsha/img-0121.jpg" alt="Photo: January 19, 2010" loading="lazy"><figcaption>January 19, 2010</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-0390.jpg" data-full="images/marsha/img-0390.jpg" alt="Photo: July 1, 2010, Switzerland" loading="lazy"><figcaption>July 1, 2010<br>Switzerland</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-0440.jpg" data-full="images/marsha/img-0440.jpg" alt="Photo: July 3, 2010, Switzerland" loading="lazy"><figcaption>July 3, 2010<br>Switzerland</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-0449.jpg" data-full="images/marsha/img-0449.jpg" alt="Photo: July 3, 2010, Lake Geneva, Switzerland" loading="lazy"><figcaption>July 3, 2010<br>Lake Geneva, Switzerland</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-0032.jpg" data-full="images/marsha/img-0032.jpg" alt="Photo: December 1, 2011, En route to Sydney, Australia" loading="lazy"><figcaption>December 1, 2011<br>En route to Sydney, Australia</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-0048.jpg" data-full="images/marsha/img-0048.jpg" alt="Photo: December 3, 2011, Sydney, Australia" loading="lazy"><figcaption>December 3, 2011<br>Sydney, Australia</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-6201.jpg" data-full="images/marsha/img-6201.jpg" alt="Photo: December 12, 2011, Great Barrier Reef, Australia" loading="lazy"><figcaption>December 12, 2011<br>Great Barrier Reef, Australia</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-2125.jpg" data-full="images/marsha/img-2125.jpg" alt="Photo: November 27, 2013, Taipei, Taiwan" loading="lazy"><figcaption>November 27, 2013<br>Taipei, Taiwan</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-2136.jpg" data-full="images/marsha/img-2136.jpg" alt="Photo: November 27, 2013, Taipei, Taiwan" loading="lazy"><figcaption>November 27, 2013<br>Taipei, Taiwan</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-2137.jpg" data-full="images/marsha/img-2137.jpg" alt="Photo: November 27, 2013, Taipei, Taiwan" loading="lazy"><figcaption>November 27, 2013<br>Taipei, Taiwan</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/moi.jpg" data-full="images/marsha/moi.jpg" alt="Photo: November 27, 2013, Taipei, Taiwan" loading="lazy"><figcaption>November 27, 2013<br>Taipei, Taiwan</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/thomas-and-me.jpg" data-full="images/marsha/thomas-and-me.jpg" alt="Photo: November 27, 2013, Taipei, Taiwan" loading="lazy"><figcaption>November 27, 2013<br>Taipei, Taiwan</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-2141.jpg" data-full="images/marsha/img-2141.jpg" alt="Photo: November 27, 2013, Taipei, Taiwan" loading="lazy"><figcaption>November 27, 2013<br>Taipei, Taiwan</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-2258.jpg" data-full="images/marsha/img-2258.jpg" alt="Photo: April 7, 2014, Medellín, Colombia" loading="lazy"><figcaption>April 7, 2014<br>Medellín, Colombia</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-2270.jpg" data-full="images/marsha/img-2270.jpg" alt="Photo: April 7, 2014, Medellín, Colombia" loading="lazy"><figcaption>April 7, 2014<br>Medellín, Colombia</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-2292.jpg" data-full="images/marsha/img-2292.jpg" alt="Photo: April 10, 2014, Medellín, Colombia" loading="lazy"><figcaption>April 10, 2014<br>Medellín, Colombia</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-2329.jpg" data-full="images/marsha/img-2329.jpg" alt="Photo: April 10, 2014, Medellín, Colombia" loading="lazy"><figcaption>April 10, 2014<br>Medellín, Colombia</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-2330.jpg" data-full="images/marsha/img-2330.jpg" alt="Photo: April 10, 2014, Medellín, Colombia" loading="lazy"><figcaption>April 10, 2014<br>Medellín, Colombia</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-2355.jpg" data-full="images/marsha/img-2355.jpg" alt="Photo: April 10, 2014, Medellín, Colombia" loading="lazy"><figcaption>April 10, 2014<br>Medellín, Colombia</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-2409.jpg" data-full="images/marsha/img-2409.jpg" alt="Photo: May 20, 2014, Minneapolis, MN" loading="lazy"><figcaption>May 20, 2014<br>Minneapolis, MN</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-2430.jpg" data-full="images/marsha/img-2430.jpg" alt="Photo: May 20, 2014, Minneapolis, MN" loading="lazy"><figcaption>May 20, 2014<br>Minneapolis, MN</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-2431.jpg" data-full="images/marsha/img-2431.jpg" alt="Photo: May 20, 2014, Minneapolis, MN" loading="lazy"><figcaption>May 20, 2014<br>Minneapolis, MN</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-2442.jpg" data-full="images/marsha/img-2442.jpg" alt="Photo: June 25, 2014, Taipei, Taiwan" loading="lazy"><figcaption>June 25, 2014<br>Taipei, Taiwan</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-2467.jpg" data-full="images/marsha/img-2467.jpg" alt="Photo: June 25, 2014, Taipei, Taiwan" loading="lazy"><figcaption>June 25, 2014<br>Taipei, Taiwan</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-2470.jpg" data-full="images/marsha/img-2470.jpg" alt="Photo: June 25, 2014, Taipei, Taiwan" loading="lazy"><figcaption>June 25, 2014<br>Taipei, Taiwan</figcaption></figure>
+    </div>
+    <button type="button" class="more" hidden>More from work</button>
+    <h3 class="year">2010–2011</h3>
+    <div class="gallery">
       <figure><img src="images/marsha/thumbs/img-0231.jpg" data-full="images/marsha/img-0231.jpg" alt="Photo: March 12, 2010, Philadelphia, PA" loading="lazy"><figcaption>March 12, 2010<br>Philadelphia, PA</figcaption></figure>
       <figure><img src="images/marsha/thumbs/img-0261.jpg" data-full="images/marsha/img-0261.jpg" alt="Photo: March 13, 2010, Philadelphia, PA" loading="lazy"><figcaption>March 13, 2010<br>Philadelphia, PA</figcaption></figure>
       <figure><img src="images/marsha/thumbs/the-signing-wedding.jpg" data-full="images/marsha/the-signing-wedding.jpg" alt="Photo: March 13, 2010, Philadelphia, PA" loading="lazy"><figcaption>March 13, 2010<br>Philadelphia, PA</figcaption></figure>
       <figure><img src="images/marsha/thumbs/img-2462.jpg" data-full="images/marsha/img-2462.jpg" alt="Photo: March 13, 2010, Philadelphia, PA" loading="lazy"><figcaption>March 13, 2010<br>Philadelphia, PA</figcaption></figure>
       <figure><img src="images/marsha/thumbs/img-0315.jpg" data-full="images/marsha/img-0315.jpg" alt="Photo: April 19, 2010, Minnetonka, MN" loading="lazy"><figcaption>April 19, 2010<br>Minnetonka, MN</figcaption></figure>
       <figure><img src="images/marsha/thumbs/img-0357.jpg" data-full="images/marsha/img-0357.jpg" alt="Photo: June 13, 2010" loading="lazy"><figcaption>June 13, 2010</figcaption></figure>
-      <figure><img src="images/marsha/thumbs/img-0390.jpg" data-full="images/marsha/img-0390.jpg" alt="Photo: July 1, 2010, Switzerland" loading="lazy"><figcaption>July 1, 2010<br>Switzerland</figcaption></figure>
-      <figure><img src="images/marsha/thumbs/img-0440.jpg" data-full="images/marsha/img-0440.jpg" alt="Photo: July 3, 2010, Switzerland" loading="lazy"><figcaption>July 3, 2010<br>Switzerland</figcaption></figure>
-      <figure><img src="images/marsha/thumbs/img-0449.jpg" data-full="images/marsha/img-0449.jpg" alt="Photo: July 3, 2010, Lake Geneva, Switzerland" loading="lazy"><figcaption>July 3, 2010<br>Lake Geneva, Switzerland</figcaption></figure>
       <figure><img src="images/marsha/thumbs/img-0494.jpg" data-full="images/marsha/img-0494.jpg" alt="Photo: July 7, 2010" loading="lazy"><figcaption>July 7, 2010</figcaption></figure>
       <figure><img src="images/marsha/thumbs/img-0704.jpg" data-full="images/marsha/img-0704.jpg" alt="Photo: November 25, 2010, Oakland, CA" loading="lazy"><figcaption>November 25, 2010<br>Oakland, CA</figcaption></figure>
-    </div>
-    <button type="button" class="more" hidden>More from 2010</button>
-    <h3 class="year">2011</h3>
-    <div class="gallery">
       <figure><img src="images/marsha/thumbs/img-0845.jpg" data-full="images/marsha/img-0845.jpg" alt="Photo: January 8, 2011, Palo Alto, CA" loading="lazy"><figcaption>January 8, 2011<br>Palo Alto, CA</figcaption></figure>
       <figure><img src="images/marsha/thumbs/img-0873.jpg" data-full="images/marsha/img-0873.jpg" alt="Photo: January 11, 2011, Minnetonka, MN" loading="lazy"><figcaption>January 11, 2011<br>Minnetonka, MN</figcaption></figure>
       <figure><img src="images/marsha/thumbs/img-0941.jpg" data-full="images/marsha/img-0941.jpg" alt="Photo: February 13, 2011, Palo Alto, CA" loading="lazy"><figcaption>February 13, 2011<br>Palo Alto, CA</figcaption></figure>
@@ -463,67 +547,137 @@
       <figure><img src="images/marsha/thumbs/img-1418.jpg" data-full="images/marsha/img-1418.jpg" alt="Photo: October 29, 2011, Grand Canyon, AZ" loading="lazy"><figcaption>October 29, 2011<br>Grand Canyon, AZ</figcaption></figure>
       <figure><img src="images/marsha/thumbs/img-1440.jpg" data-full="images/marsha/img-1440.jpg" alt="Photo: November 25, 2011, Minnetonka, MN" loading="lazy"><figcaption>November 25, 2011<br>Minnetonka, MN</figcaption></figure>
       <figure><img src="images/marsha/thumbs/img-1457.jpg" data-full="images/marsha/img-1457.jpg" alt="Photo: November 25, 2011, Minnetonka, MN" loading="lazy"><figcaption>November 25, 2011<br>Minnetonka, MN</figcaption></figure>
-      <figure><img src="images/marsha/thumbs/img-0032.jpg" data-full="images/marsha/img-0032.jpg" alt="Photo: December 1, 2011, En route to Sydney, Australia" loading="lazy"><figcaption>December 1, 2011<br>En route to Sydney, Australia</figcaption></figure>
-      <figure><img src="images/marsha/thumbs/img-0048.jpg" data-full="images/marsha/img-0048.jpg" alt="Photo: December 3, 2011, Sydney, Australia" loading="lazy"><figcaption>December 3, 2011<br>Sydney, Australia</figcaption></figure>
-      <figure><img src="images/marsha/thumbs/img-6201.jpg" data-full="images/marsha/img-6201.jpg" alt="Photo: December 12, 2011, Great Barrier Reef, Australia" loading="lazy"><figcaption>December 12, 2011<br>Great Barrier Reef, Australia</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-3702.jpg" data-full="images/marsha/img-3702.jpg" alt="Photo: November 26, 2011, Edina, MN" loading="lazy"><figcaption>November 26, 2011<br>Edina, MN</figcaption></figure>
     </div>
-    <button type="button" class="more" hidden>More from 2011</button>
-    <h3 class="year">2012</h3>
+    <button type="button" class="more" hidden>More from 2010–2011</button>
+    <h3 class="year">2012–2014</h3>
     <div class="gallery">
       <figure><img src="images/marsha/thumbs/img-1757.jpg" data-full="images/marsha/img-1757.jpg" alt="Photo: November 7, 2012, Minnetonka, MN" loading="lazy"><figcaption>November 7, 2012<br>Minnetonka, MN</figcaption></figure>
       <figure><img src="images/marsha/thumbs/img-1869.jpg" data-full="images/marsha/img-1869.jpg" alt="Photo: December 26, 2012, Israel" loading="lazy"><figcaption>December 26, 2012<br>Israel</figcaption></figure>
-    </div>
-    <button type="button" class="more" hidden>More from 2012</button>
-    <h3 class="year">2013</h3>
-    <div class="gallery">
       <figure><img src="images/marsha/thumbs/img-1964.jpg" data-full="images/marsha/img-1964.jpg" alt="Photo: January 2, 2013, Jerusalem, Israel" loading="lazy"><figcaption>January 2, 2013<br>Jerusalem, Israel</figcaption></figure>
       <figure><img src="images/marsha/thumbs/img-1966.jpg" data-full="images/marsha/img-1966.jpg" alt="Photo: January 2, 2013, Jerusalem, Israel" loading="lazy"><figcaption>January 2, 2013<br>Jerusalem, Israel</figcaption></figure>
       <figure><img src="images/marsha/thumbs/img-2087.jpg" data-full="images/marsha/img-2087.jpg" alt="Photo: June 23, 2013, Lake Tahoe, CA" loading="lazy"><figcaption>June 23, 2013<br>Lake Tahoe, CA</figcaption></figure>
       <figure><img src="images/marsha/thumbs/img-2092.jpg" data-full="images/marsha/img-2092.jpg" alt="Photo: June 23, 2013, Lake Tahoe, CA" loading="lazy"><figcaption>June 23, 2013<br>Lake Tahoe, CA</figcaption></figure>
       <figure><img src="images/marsha/thumbs/img-2100.jpg" data-full="images/marsha/img-2100.jpg" alt="Photo: October 23, 2013, Minnetonka, MN" loading="lazy"><figcaption>October 23, 2013<br>Minnetonka, MN</figcaption></figure>
-      <figure><img src="images/marsha/thumbs/img-2125.jpg" data-full="images/marsha/img-2125.jpg" alt="Photo: November 27, 2013, Taipei, Taiwan" loading="lazy"><figcaption>November 27, 2013<br>Taipei, Taiwan</figcaption></figure>
-      <figure><img src="images/marsha/thumbs/img-2136.jpg" data-full="images/marsha/img-2136.jpg" alt="Photo: November 27, 2013, Taipei, Taiwan" loading="lazy"><figcaption>November 27, 2013<br>Taipei, Taiwan</figcaption></figure>
-      <figure><img src="images/marsha/thumbs/img-2137.jpg" data-full="images/marsha/img-2137.jpg" alt="Photo: November 27, 2013, Taipei, Taiwan" loading="lazy"><figcaption>November 27, 2013<br>Taipei, Taiwan</figcaption></figure>
-      <figure><img src="images/marsha/thumbs/moi.jpg" data-full="images/marsha/moi.jpg" alt="Photo: November 27, 2013, Taipei, Taiwan" loading="lazy"><figcaption>November 27, 2013<br>Taipei, Taiwan</figcaption></figure>
-      <figure><img src="images/marsha/thumbs/thomas-and-me.jpg" data-full="images/marsha/thomas-and-me.jpg" alt="Photo: November 27, 2013, Taipei, Taiwan" loading="lazy"><figcaption>November 27, 2013<br>Taipei, Taiwan</figcaption></figure>
-      <figure><img src="images/marsha/thumbs/img-2141.jpg" data-full="images/marsha/img-2141.jpg" alt="Photo: November 27, 2013, Taipei, Taiwan" loading="lazy"><figcaption>November 27, 2013<br>Taipei, Taiwan</figcaption></figure>
       <figure><img src="images/marsha/thumbs/img-2166.jpg" data-full="images/marsha/img-2166.jpg" alt="Photo: December 15, 2013, Mountain View, CA" loading="lazy"><figcaption>December 15, 2013<br>Mountain View, CA</figcaption></figure>
-    </div>
-    <button type="button" class="more" hidden>More from 2013</button>
-    <h3 class="year">2014</h3>
-    <div class="gallery">
+      <figure><img src="images/marsha/thumbs/img-8451.jpg" data-full="images/marsha/img-8451.jpg" alt="Photo: January 20, 2014, Minneapolis, MN" loading="lazy"><figcaption>January 20, 2014<br>Minneapolis, MN</figcaption></figure>
       <figure><img src="images/marsha/thumbs/img-2237.jpg" data-full="images/marsha/img-2237.jpg" alt="Photo: February 19, 2014, Minnetonka, MN" loading="lazy"><figcaption>February 19, 2014<br>Minnetonka, MN</figcaption></figure>
       <figure><img src="images/marsha/thumbs/img-2243.jpg" data-full="images/marsha/img-2243.jpg" alt="Photo: February 20, 2014, Minnetonka, MN" loading="lazy"><figcaption>February 20, 2014<br>Minnetonka, MN</figcaption></figure>
-      <figure><img src="images/marsha/thumbs/img-2258.jpg" data-full="images/marsha/img-2258.jpg" alt="Photo: April 7, 2014, Medellín, Colombia" loading="lazy"><figcaption>April 7, 2014<br>Medellín, Colombia</figcaption></figure>
-      <figure><img src="images/marsha/thumbs/img-2270.jpg" data-full="images/marsha/img-2270.jpg" alt="Photo: April 7, 2014, Medellín, Colombia" loading="lazy"><figcaption>April 7, 2014<br>Medellín, Colombia</figcaption></figure>
-      <figure><img src="images/marsha/thumbs/img-2292.jpg" data-full="images/marsha/img-2292.jpg" alt="Photo: April 10, 2014, Medellín, Colombia" loading="lazy"><figcaption>April 10, 2014<br>Medellín, Colombia</figcaption></figure>
-      <figure><img src="images/marsha/thumbs/img-2329.jpg" data-full="images/marsha/img-2329.jpg" alt="Photo: April 10, 2014, Medellín, Colombia" loading="lazy"><figcaption>April 10, 2014<br>Medellín, Colombia</figcaption></figure>
-      <figure><img src="images/marsha/thumbs/img-2330.jpg" data-full="images/marsha/img-2330.jpg" alt="Photo: April 10, 2014, Medellín, Colombia" loading="lazy"><figcaption>April 10, 2014<br>Medellín, Colombia</figcaption></figure>
-      <figure><img src="images/marsha/thumbs/img-2355.jpg" data-full="images/marsha/img-2355.jpg" alt="Photo: April 10, 2014, Medellín, Colombia" loading="lazy"><figcaption>April 10, 2014<br>Medellín, Colombia</figcaption></figure>
-      <figure><img src="images/marsha/thumbs/img-2409.jpg" data-full="images/marsha/img-2409.jpg" alt="Photo: May 20, 2014, Minneapolis, MN" loading="lazy"><figcaption>May 20, 2014<br>Minneapolis, MN</figcaption></figure>
-      <figure><img src="images/marsha/thumbs/img-2430.jpg" data-full="images/marsha/img-2430.jpg" alt="Photo: May 20, 2014, Minneapolis, MN" loading="lazy"><figcaption>May 20, 2014<br>Minneapolis, MN</figcaption></figure>
-      <figure><img src="images/marsha/thumbs/img-2431.jpg" data-full="images/marsha/img-2431.jpg" alt="Photo: May 20, 2014, Minneapolis, MN" loading="lazy"><figcaption>May 20, 2014<br>Minneapolis, MN</figcaption></figure>
-      <figure><img src="images/marsha/thumbs/img-2442.jpg" data-full="images/marsha/img-2442.jpg" alt="Photo: June 25, 2014, Taipei, Taiwan" loading="lazy"><figcaption>June 25, 2014<br>Taipei, Taiwan</figcaption></figure>
-      <figure><img src="images/marsha/thumbs/img-2467.jpg" data-full="images/marsha/img-2467.jpg" alt="Photo: June 25, 2014, Taipei, Taiwan" loading="lazy"><figcaption>June 25, 2014<br>Taipei, Taiwan</figcaption></figure>
-      <figure><img src="images/marsha/thumbs/img-2470.jpg" data-full="images/marsha/img-2470.jpg" alt="Photo: June 25, 2014, Taipei, Taiwan" loading="lazy"><figcaption>June 25, 2014<br>Taipei, Taiwan</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-2971.jpg" data-full="images/marsha/img-2971.jpg" alt="Photo: May 11, 2014, Mountain View, CA" loading="lazy"><figcaption>May 11, 2014<br>Mountain View, CA</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-2963.jpg" data-full="images/marsha/img-2963.jpg" alt="Photo: May 11, 2014, Mountain View, CA" loading="lazy"><figcaption>May 11, 2014<br>Mountain View, CA</figcaption></figure>
       <figure><img src="images/marsha/thumbs/phoebe-naming.jpg" data-full="images/marsha/phoebe-naming.jpg" alt="Photo: August 3, 2014, Mountain View, CA" loading="lazy"><figcaption>August 3, 2014<br>Mountain View, CA</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-8810.jpg" data-full="images/marsha/img-8810.jpg" alt="Photo: August 3, 2014, Mountain View, CA" loading="lazy"><figcaption>August 3, 2014<br>Mountain View, CA</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-6037.jpg" data-full="images/marsha/img-6037.jpg" alt="Photo: November 26, 2014, Edina, MN" loading="lazy"><figcaption>November 26, 2014<br>Edina, MN</figcaption></figure>
     </div>
-    <button type="button" class="more" hidden>More from 2014</button>
+    <button type="button" class="more" hidden>More from 2012–2014</button>
+    <h3 class="year">2015–2017</h3>
+    <div class="gallery">
+      <figure><img src="images/marsha/thumbs/img-2483.jpg" data-full="images/marsha/img-2483.jpg" alt="Photo: April 6, 2015, Mountain View, CA" loading="lazy"><figcaption>April 6, 2015<br>Mountain View, CA</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-8879.jpg" data-full="images/marsha/img-8879.jpg" alt="Photo: September 29, 2015, Campbell, CA" loading="lazy"><figcaption>September 29, 2015<br>Campbell, CA</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-0106.jpg" data-full="images/marsha/img-0106.jpg" alt="Photo: June 24, 2016, Wisconsin Dells, WI" loading="lazy"><figcaption>June 24, 2016<br>Wisconsin Dells, WI</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-5839.jpg" data-full="images/marsha/img-5839.jpg" alt="Photo: June 26, 2016, Wisconsin Dells, WI" loading="lazy"><figcaption>June 26, 2016<br>Wisconsin Dells, WI</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-4357.jpg" data-full="images/marsha/img-4357.jpg" alt="Photo: October 10, 2016, Mountain View, CA" loading="lazy"><figcaption>October 10, 2016<br>Mountain View, CA</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/fullsizerender-2017.jpg" data-full="images/marsha/fullsizerender-2017.jpg" alt="Photo: January 15, 2017" loading="lazy"><figcaption>January 15, 2017</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-0698.jpg" data-full="images/marsha/img-0698.jpg" alt="Photo: April 10, 2017, Mountain View, CA" loading="lazy"><figcaption>April 10, 2017<br>Mountain View, CA</figcaption></figure>
+    </div>
+    <button type="button" class="more" hidden>More from 2015–2017</button>
     <h3 class="year">2018–2019</h3>
     <div class="gallery">
+      <figure><img src="images/marsha/thumbs/img-9364.jpg" data-full="images/marsha/img-9364.jpg" alt="Photo: May 6, 2018, Excelsior, MN" loading="lazy"><figcaption>May 6, 2018<br>Excelsior, MN</figcaption></figure>
       <figure><img src="images/marsha/thumbs/img-3192.jpg" data-full="images/marsha/img-3192.jpg" alt="Photo: May 25, 2018, Charlottesville, VA" loading="lazy"><figcaption>May 25, 2018<br>Charlottesville, VA</figcaption></figure>
       <figure><img src="images/marsha/thumbs/img-3385.jpg" data-full="images/marsha/img-3385.jpg" alt="Photo: July 7, 2018, Millburn, NJ" loading="lazy"><figcaption>July 7, 2018<br>Millburn, NJ</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-3566.jpg" data-full="images/marsha/img-3566.jpg" alt="Photo: July 11, 2018, Millburn, NJ" loading="lazy"><figcaption>July 11, 2018<br>Millburn, NJ</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-3589.jpg" data-full="images/marsha/img-3589.jpg" alt="Photo: July 12, 2018, Millburn, NJ" loading="lazy"><figcaption>July 12, 2018<br>Millburn, NJ</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-3628.jpg" data-full="images/marsha/img-3628.jpg" alt="Photo: July 12, 2018, Millburn, NJ" loading="lazy"><figcaption>July 12, 2018<br>Millburn, NJ</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-3851.jpg" data-full="images/marsha/img-3851.jpg" alt="Photo: July 15, 2018, Millburn, NJ" loading="lazy"><figcaption>July 15, 2018<br>Millburn, NJ</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-4177.jpg" data-full="images/marsha/img-4177.jpg" alt="Photo: July 15, 2018, Millburn, NJ" loading="lazy"><figcaption>July 15, 2018<br>Millburn, NJ</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-4190.jpg" data-full="images/marsha/img-4190.jpg" alt="Photo: July 15, 2018, Millburn, NJ" loading="lazy"><figcaption>July 15, 2018<br>Millburn, NJ</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/b6b2dc10.jpg" data-full="images/marsha/b6b2dc10.jpg" alt="Photo: September 19, 2018, South Orange, NJ" loading="lazy"><figcaption>September 19, 2018<br>South Orange, NJ</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-8975.jpg" data-full="images/marsha/img-8975.jpg" alt="Photo: September 20, 2018, South Orange, NJ" loading="lazy"><figcaption>September 20, 2018<br>South Orange, NJ</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-9007.jpg" data-full="images/marsha/img-9007.jpg" alt="Photo: September 21, 2018, South Orange, NJ" loading="lazy"><figcaption>September 21, 2018<br>South Orange, NJ</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-9026.jpg" data-full="images/marsha/img-9026.jpg" alt="Photo: September 22, 2018, South Orange, NJ" loading="lazy"><figcaption>September 22, 2018<br>South Orange, NJ</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-9881.jpg" data-full="images/marsha/img-9881.jpg" alt="Photo: October 5, 2018" loading="lazy"><figcaption>October 5, 2018</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-0138.jpg" data-full="images/marsha/img-0138.jpg" alt="Photo: October 7, 2018" loading="lazy"><figcaption>October 7, 2018</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-3216.jpg" data-full="images/marsha/img-3216.jpg" alt="Photo: November 20, 2018, Minnetonka, MN" loading="lazy"><figcaption>November 20, 2018<br>Minnetonka, MN</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-3455.jpg" data-full="images/marsha/img-3455.jpg" alt="Photo: November 23, 2018, Minnetonka, MN" loading="lazy"><figcaption>November 23, 2018<br>Minnetonka, MN</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-2183.jpg" data-full="images/marsha/img-2183.jpg" alt="Photo: November 23, 2018, Minnetonka, MN" loading="lazy"><figcaption>November 23, 2018<br>Minnetonka, MN</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-3525.jpg" data-full="images/marsha/img-3525.jpg" alt="Photo: November 24, 2018, Minnetonka, MN" loading="lazy"><figcaption>November 24, 2018<br>Minnetonka, MN</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-3539.jpg" data-full="images/marsha/img-3539.jpg" alt="Photo: November 24, 2018, Minneapolis, MN" loading="lazy"><figcaption>November 24, 2018<br>Minneapolis, MN</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-3637.jpg" data-full="images/marsha/img-3637.jpg" alt="Photo: November 25, 2018, Minnetonka, MN" loading="lazy"><figcaption>November 25, 2018<br>Minnetonka, MN</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-8889.jpg" data-full="images/marsha/img-8889.jpg" alt="Photo: March 1, 2019, Naples, FL" loading="lazy"><figcaption>March 1, 2019<br>Naples, FL</figcaption></figure>
       <figure><img src="images/marsha/thumbs/img-8933.jpg" data-full="images/marsha/img-8933.jpg" alt="Photo: March 2, 2019, Naples, FL" loading="lazy"><figcaption>March 2, 2019<br>Naples, FL</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-8974.jpg" data-full="images/marsha/img-8974.jpg" alt="Photo: March 2, 2019, Naples, FL" loading="lazy"><figcaption>March 2, 2019<br>Naples, FL</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/6077eae0.jpg" data-full="images/marsha/6077eae0.jpg" alt="Photo: March 3, 2019, Naples, FL" loading="lazy"><figcaption>March 3, 2019<br>Naples, FL</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-9148.jpg" data-full="images/marsha/img-9148.jpg" alt="Photo: March 4, 2019, Naples, FL" loading="lazy"><figcaption>March 4, 2019<br>Naples, FL</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-2067.jpg" data-full="images/marsha/img-2067.jpg" alt="Photo: May 16, 2019, South Orange, NJ" loading="lazy"><figcaption>May 16, 2019<br>South Orange, NJ</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-2078.jpg" data-full="images/marsha/img-2078.jpg" alt="Photo: May 16, 2019, South Orange, NJ" loading="lazy"><figcaption>May 16, 2019<br>South Orange, NJ</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-2096.jpg" data-full="images/marsha/img-2096.jpg" alt="Photo: May 17, 2019, South Orange, NJ" loading="lazy"><figcaption>May 17, 2019<br>South Orange, NJ</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-2166-2019.jpg" data-full="images/marsha/img-2166-2019.jpg" alt="Photo: May 18, 2019, South Orange, NJ" loading="lazy"><figcaption>May 18, 2019<br>South Orange, NJ</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-2714.jpg" data-full="images/marsha/img-2714.jpg" alt="Photo: May 19, 2019, South Orange, NJ" loading="lazy"><figcaption>May 19, 2019<br>South Orange, NJ</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-8108.jpg" data-full="images/marsha/img-8108.jpg" alt="Photo: September 30, 2019" loading="lazy"><figcaption>September 30, 2019</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-8064.jpg" data-full="images/marsha/img-8064.jpg" alt="Photo: November 8, 2019, Coronado, CA" loading="lazy"><figcaption>November 8, 2019<br>Coronado, CA</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-1127.jpg" data-full="images/marsha/img-1127.jpg" alt="Photo: December 23, 2019, Minneapolis, MN" loading="lazy"><figcaption>December 23, 2019<br>Minneapolis, MN</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/2985464f.jpg" data-full="images/marsha/2985464f.jpg" alt="Photo: December 23, 2019, Minneapolis, MN" loading="lazy"><figcaption>December 23, 2019<br>Minneapolis, MN</figcaption></figure>
     </div>
     <button type="button" class="more" hidden>More from 2018–2019</button>
-    <h3 class="year">2023–2026</h3>
+    <h3 class="year">2021–2022</h3>
     <div class="gallery">
-      <figure><img src="images/marsha/thumbs/img-8645.jpg" data-full="images/marsha/img-8645.jpg" alt="Photo: February 21, 2023, Mountain View, CA" loading="lazy"><figcaption>February 21, 2023<br>Mountain View, CA</figcaption></figure>
-      <figure><img src="images/marsha/thumbs/img-1093.jpg" data-full="images/marsha/img-1093.jpg" alt="Photo: May 21, 2023, Mountain View, CA" loading="lazy"><figcaption>May 21, 2023<br>Mountain View, CA</figcaption></figure>
-      <figure><img src="images/marsha/thumbs/img-2315.jpg" data-full="images/marsha/img-2315.jpg" alt="Photo: August 8, 2025, Mountain View, CA" loading="lazy"><figcaption>August 8, 2025<br>Mountain View, CA</figcaption></figure>
-      <figure><img src="images/marsha/thumbs/img-8400.jpg" data-full="images/marsha/img-8400.jpg" alt="Photo: July 12, 2026, Mountain View, CA" loading="lazy"><figcaption>July 12, 2026<br>Mountain View, CA</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-1301.jpg" data-full="images/marsha/img-1301.jpg" alt="Photo: March 28, 2021, South Orange, NJ" loading="lazy"><figcaption>March 28, 2021<br>South Orange, NJ</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-1539.jpg" data-full="images/marsha/img-1539.jpg" alt="Photo: April 6, 2021, South Orange, NJ" loading="lazy"><figcaption>April 6, 2021<br>South Orange, NJ</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-1576.jpg" data-full="images/marsha/img-1576.jpg" alt="Photo: April 8, 2021, South Orange, NJ" loading="lazy"><figcaption>April 8, 2021<br>South Orange, NJ</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-1591.jpg" data-full="images/marsha/img-1591.jpg" alt="Photo: April 9, 2021, South Orange, NJ" loading="lazy"><figcaption>April 9, 2021<br>South Orange, NJ</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-7546.jpg" data-full="images/marsha/img-7546.jpg" alt="Photo: September 5, 2021, Los Altos, CA" loading="lazy"><figcaption>September 5, 2021<br>Los Altos, CA</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-7678.jpg" data-full="images/marsha/img-7678.jpg" alt="Photo: September 9, 2021, Los Altos, CA" loading="lazy"><figcaption>September 9, 2021<br>Los Altos, CA</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-4643.jpg" data-full="images/marsha/img-4643.jpg" alt="Photo: September 14, 2021, Mountain View, CA" loading="lazy"><figcaption>September 14, 2021<br>Mountain View, CA</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-7809.jpg" data-full="images/marsha/img-7809.jpg" alt="Photo: September 15, 2021, Los Altos Hills, CA" loading="lazy"><figcaption>September 15, 2021<br>Los Altos Hills, CA</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-0522.jpg" data-full="images/marsha/img-0522.jpg" alt="Photo: April 2, 2022, Mountain View, CA" loading="lazy"><figcaption>April 2, 2022<br>Mountain View, CA</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-0525.jpg" data-full="images/marsha/img-0525.jpg" alt="Photo: April 2, 2022, Mountain View, CA" loading="lazy"><figcaption>April 2, 2022<br>Mountain View, CA</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/74326e2f.jpg" data-full="images/marsha/74326e2f.jpg" alt="Photo: April 2, 2022, Mountain View, CA" loading="lazy"><figcaption>April 2, 2022<br>Mountain View, CA</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-4573.jpg" data-full="images/marsha/img-4573.jpg" alt="Photo: April 10, 2022, Los Altos, CA" loading="lazy"><figcaption>April 10, 2022<br>Los Altos, CA</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-9215.jpg" data-full="images/marsha/img-9215.jpg" alt="Photo: August 5, 2022, Minnetonka, MN" loading="lazy"><figcaption>August 5, 2022<br>Minnetonka, MN</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-4258.jpg" data-full="images/marsha/img-4258.jpg" alt="Photo: September 4, 2022, Chicago, IL" loading="lazy"><figcaption>September 4, 2022<br>Chicago, IL</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-0132.jpg" data-full="images/marsha/img-0132.jpg" alt="Photo: September 4, 2022, Chicago, IL" loading="lazy"><figcaption>September 4, 2022<br>Chicago, IL</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-0141.jpg" data-full="images/marsha/img-0141.jpg" alt="Photo: September 4, 2022, Chicago, IL" loading="lazy"><figcaption>September 4, 2022<br>Chicago, IL</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-5071.jpg" data-full="images/marsha/img-5071.jpg" alt="Photo: September 24, 2022, Mountain View, CA" loading="lazy"><figcaption>September 24, 2022<br>Mountain View, CA</figcaption></figure>
     </div>
-    <button type="button" class="more" hidden>More from 2023–2026</button>
+    <button type="button" class="more" hidden>More from 2021–2022</button>
+    <h3 class="year">2023–2024</h3>
+    <div class="gallery">
+      <figure><img src="images/marsha/thumbs/img-8638.jpg" data-full="images/marsha/img-8638.jpg" alt="Photo: February 21, 2023, Mountain View, CA" loading="lazy"><figcaption>February 21, 2023<br>Mountain View, CA</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-8645.jpg" data-full="images/marsha/img-8645.jpg" alt="Photo: February 21, 2023, Mountain View, CA" loading="lazy"><figcaption>February 21, 2023<br>Mountain View, CA</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-8683.jpg" data-full="images/marsha/img-8683.jpg" alt="Photo: February 22, 2023, Mountain View, CA" loading="lazy"><figcaption>February 22, 2023<br>Mountain View, CA</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/e54cf2d6.jpg" data-full="images/marsha/e54cf2d6.jpg" alt="Photo: May 18, 2023, Mountain View, CA" loading="lazy"><figcaption>May 18, 2023<br>Mountain View, CA</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-1093.jpg" data-full="images/marsha/img-1093.jpg" alt="Photo: May 21, 2023, Mountain View, CA" loading="lazy"><figcaption>May 21, 2023<br>Mountain View, CA</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-0583.jpg" data-full="images/marsha/img-0583.jpg" alt="Photo: May 23, 2023, Los Altos, CA" loading="lazy"><figcaption>May 23, 2023<br>Los Altos, CA</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-2937.jpg" data-full="images/marsha/img-2937.jpg" alt="Photo: July 22, 2023, Belmont, CA" loading="lazy"><figcaption>July 22, 2023<br>Belmont, CA</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-2912.jpg" data-full="images/marsha/img-2912.jpg" alt="Photo: September 4, 2023, Belmont, CA" loading="lazy"><figcaption>September 4, 2023<br>Belmont, CA</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-0923.jpg" data-full="images/marsha/img-0923.jpg" alt="Photo: October 1, 2023, Belmont, CA" loading="lazy"><figcaption>October 1, 2023<br>Belmont, CA</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-5394.jpg" data-full="images/marsha/img-5394.jpg" alt="Photo: October 9, 2023, Belmont, CA" loading="lazy"><figcaption>October 9, 2023<br>Belmont, CA</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-0290.jpg" data-full="images/marsha/img-0290.jpg" alt="Photo: January 27, 2024, Los Altos Hills, CA" loading="lazy"><figcaption>January 27, 2024<br>Los Altos Hills, CA</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-6421.jpg" data-full="images/marsha/img-6421.jpg" alt="Photo: February 6, 2024, Belmont, CA" loading="lazy"><figcaption>February 6, 2024<br>Belmont, CA</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-5703.jpg" data-full="images/marsha/img-5703.jpg" alt="Photo: February 24, 2024, Belmont, CA" loading="lazy"><figcaption>February 24, 2024<br>Belmont, CA</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-belmont-2024-03.jpg" data-full="images/marsha/img-belmont-2024-03.jpg" alt="Photo: March 9, 2024, Belmont, CA" loading="lazy"><figcaption>March 9, 2024<br>Belmont, CA</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-0795.jpg" data-full="images/marsha/img-0795.jpg" alt="Photo: April 6, 2024, Belmont, CA" loading="lazy"><figcaption>April 6, 2024<br>Belmont, CA</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-0951.jpg" data-full="images/marsha/img-0951.jpg" alt="Photo: April 22, 2024, Los Altos, CA" loading="lazy"><figcaption>April 22, 2024<br>Los Altos, CA</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-7893.jpg" data-full="images/marsha/img-7893.jpg" alt="Photo: August 5, 2024, Belmont, CA" loading="lazy"><figcaption>August 5, 2024<br>Belmont, CA</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-1593.jpg" data-full="images/marsha/img-1593.jpg" alt="Photo: October 3, 2024, Belmont, CA" loading="lazy"><figcaption>October 3, 2024<br>Belmont, CA</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-1599.jpg" data-full="images/marsha/img-1599.jpg" alt="Photo: October 3, 2024, Belmont, CA" loading="lazy"><figcaption>October 3, 2024<br>Belmont, CA</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-2002.jpg" data-full="images/marsha/img-2002.jpg" alt="Photo: December 7, 2024, Belmont, CA" loading="lazy"><figcaption>December 7, 2024<br>Belmont, CA</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-5258.jpg" data-full="images/marsha/img-5258.jpg" alt="Photo: December 19, 2024, Belmont, CA" loading="lazy"><figcaption>December 19, 2024<br>Belmont, CA</figcaption></figure>
+    </div>
+    <button type="button" class="more" hidden>More from 2023–2024</button>
+    <h3 class="year">2025–2026</h3>
+    <div class="gallery">
+      <figure><img src="images/marsha/thumbs/img-1060.jpg" data-full="images/marsha/img-1060.jpg" alt="Photo: May 24, 2025, Belmont, CA" loading="lazy"><figcaption>May 24, 2025<br>Belmont, CA</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-2197.jpg" data-full="images/marsha/img-2197.jpg" alt="Photo: August 3, 2025, Mountain View, CA" loading="lazy"><figcaption>August 3, 2025<br>Mountain View, CA</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-2315.jpg" data-full="images/marsha/img-2315.jpg" alt="Photo: August 8, 2025, Mountain View, CA" loading="lazy"><figcaption>August 8, 2025<br>Mountain View, CA</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-5273.jpg" data-full="images/marsha/img-5273.jpg" alt="Photo: October 18, 2025, Mountain View, CA" loading="lazy"><figcaption>October 18, 2025<br>Mountain View, CA</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-1807.jpg" data-full="images/marsha/img-1807.jpg" alt="Photo: January 17, 2026, Mountain View, CA" loading="lazy"><figcaption>January 17, 2026<br>Mountain View, CA</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-6260.jpg" data-full="images/marsha/img-6260.jpg" alt="Photo: March 6, 2026, Mountain View, CA" loading="lazy"><figcaption>March 6, 2026<br>Mountain View, CA</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-8400.jpg" data-full="images/marsha/img-8400.jpg" alt="Photo: July 12, 2026, Mountain View, CA" loading="lazy"><figcaption>July 12, 2026<br>Mountain View, CA</figcaption></figure>
+      <figure><img src="images/marsha/thumbs/img-8408.jpg" data-full="images/marsha/img-8408.jpg" alt="Photo: July 12, 2026, Mountain View, CA" loading="lazy"><figcaption>July 12, 2026<br>Mountain View, CA</figcaption></figure>
+    </div>
+    <button type="button" class="more" hidden>More from 2025–2026</button>
   </section>
 
   <section id="honoring-marsha">
@@ -587,26 +741,47 @@
   viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
   document.addEventListener('keydown', e => {
     if (!viewer.open) return;
+    if (e.key === 'Escape') { e.preventDefault(); viewer.close(); }
     if (e.key === 'ArrowLeft') show(current - 1);
     if (e.key === 'ArrowRight') show(current + 1);
   });
 
-  // Each year shows one row of photos; its "More from…" button reveals the rest.
-  // The button only appears when that year has photos hidden at this screen width.
-  const moreButtons = [...document.querySelectorAll('.gallery + .more')];
-  function updateMore() {
-    moreButtons.forEach(btn => {
-      const gallery = btn.previousElementSibling;
-      btn.hidden = gallery.classList.contains('open') ||
-        ![...gallery.children].some(f => getComputedStyle(f).display === 'none');
+  // Each year shows one row of photos. The chevron by the year expands or
+  // collapses the rest, and the "More from…" link below the row expands it.
+  // Both appear only when the year has more photos than fit in one row.
+  const galleries = [...document.querySelectorAll('.gallery')];
+  const narrow = matchMedia('(max-width: 600px)');
+  galleries.forEach(gallery => {
+    const heading = gallery.previousElementSibling;
+    const more = gallery.nextElementSibling;
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'year-toggle';
+    toggle.innerHTML = heading.innerHTML + '<span class="chev" aria-hidden="true"></span>';
+    heading.replaceChildren(toggle);
+    toggle.addEventListener('click', () => setOpen(gallery, !gallery.classList.contains('open')));
+    more.addEventListener('click', () => setOpen(gallery, true));
+  });
+  function setOpen(gallery, open) {
+    gallery.classList.toggle('open', open);
+    updateToggles();
+    // After collapsing a long year, bring its heading back into view.
+    const heading = gallery.previousElementSibling;
+    if (!open && heading.getBoundingClientRect().top < 0) heading.scrollIntoView();
+  }
+  function updateToggles() {
+    const perRow = narrow.matches ? 2 : 3;
+    galleries.forEach(gallery => {
+      const open = gallery.classList.contains('open');
+      const collapsible = gallery.children.length > perRow;
+      const toggle = gallery.previousElementSibling.firstElementChild;
+      toggle.disabled = !collapsible;
+      toggle.setAttribute('aria-expanded', open);
+      gallery.nextElementSibling.hidden = open || !collapsible;
     });
   }
-  moreButtons.forEach(btn => btn.addEventListener('click', () => {
-    btn.previousElementSibling.classList.add('open');
-    btn.hidden = true;
-  }));
-  updateMore();
-  addEventListener('resize', updateMore);
+  updateToggles();
+  narrow.addEventListener('change', updateToggles);
 </script>
 </body>
 </html>
