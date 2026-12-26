@@ -135,6 +135,7 @@
   article p { margin: 0 0 12px; }
   article ul { margin: 0 0 12px; padding-left: 22px; }
   article li { margin-bottom: 8px; }
+  .prayer { margin: 0 0 12px; padding-left: 18px; border-left: 2px solid var(--rule); }
   details summary {
     cursor: pointer;
     color: var(--link);
@@ -274,6 +275,9 @@
     .gallery { grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .gallery:not(.open) figure:nth-child(n+3) { display: none; }
     .nav-btn { top: auto; bottom: 14px; transform: none; }
+    /* Hebrew on its own line, above the English */
+    .blessing { display: flex; flex-direction: column-reverse; align-items: center; gap: 4px; }
+    .blessing .sep { display: none; }
   }
 </style>
 </head>
@@ -353,11 +357,27 @@
       </details>
     </article>
 
-    <!-- Hidden until the eulogy text arrives: remove "hidden" to show. -->
-    <article hidden>
+    <article>
       <h3>Alisa Cohen-Stein</h3>
       <p class="byline">Marsha's sister</p>
-      <p class="placeholder">[Alisa&rsquo;s eulogy.]</p>
+      <p>I grew up hearing how Marsha was a tough act to follow. I didn&rsquo;t even try. And here I am, thinking about the two eulogies that you just read, and how those two are also tough acts to follow. This is my eulogy, modified for this medium.</p>
+      <p>You&rsquo;ve all heard, read about or experienced the incredible things my sister has accomplished. There are women in Africa whose bodies are intact because of the work that Marsha did. I don&rsquo;t even have words for that.</p>
+      <details>
+        <summary>Continue reading</summary>
+        <p>Most of what you probably knew about her was about the important work she did for human rights and women&rsquo;s rights. And now you know about the hours spent on the phone, how she would jump on a plane at a moment&rsquo;s notice, show up for a hug. This goes to how meaningful the role of Mom was to her. Whatever David or Laura needed in that moment superseded anything else she was working on. There was never any question as to where the kids would go to school, it had to be a place where all their gifts and talents would be supported and developed. For Laura, in particular, it meant teaching her that girls should be called on in class at the same frequency as the boys, something she felt did not happen in public school. Marsha knew that she was doing important work in the world. But she also knew that she was doing important work at home.</p>
+        <p>Marsha had a lot in common with our father, Allan (Izzy to family). They both valued relationships, family, hard work and their Judaism. They both always strove to do their best at whatever they committed to. When our father was in hospice 18 years ago, as he entered the transitional phase right before death, Marsha called Cantor Audrey Abrams, the Cantor with whom she had a close relationship at Beth El Synagogue, where they belonged. Cantor Abrams came to the hospice at 3:00 AM to read Vidui to our father. Vidui is our prayer of confession. It is said under two circumstances. The first, of course, is at Yom Kippur, the annual Day of Atonement. But it&rsquo;s also said as a person is nearing the end of life. It meant a lot to Marsha to have that read for our father and so I knew that it needed to be read for Marsha. I also knew I&rsquo;d be talking to her or at least seeing her on FaceTime at noon Wednesday (December 9) to recite Vidui to her. Tuesday night, though, as I was sitting at home, I felt like I needed to do it then, and not wait. We recited Vidui then. It&rsquo;s good that we did it Tuesday night, because, by Wednesday at noon, she was already gone. (By the way, by &ldquo;we,&rdquo; I mean the cats and me. We are cat people, after all. Marsha would have appreciated that.)</p>
+        <p>Because Marsha always tried to be the very best Marsha she could be, this is the version of Vidui that I chose for her:</p>
+        <blockquote class="prayer">
+          <p>As Marsha&rsquo;s life approaches its end, we pray she may go in Shalom, a feeling of fulfillment and peace. Being mortal, we are aware that we have shortcomings. Grant forgiveness to her for all errors and mistakes that she has made in her life though they may be many. There may be feelings of regret and remorse for things done or left undone, that have caused pain or hurt in others, yet we also know of her good deeds. Let us both ask and receive forgiveness from one another.</p>
+          <p>Protector of all who are in need, grant strength of spirit to family and friends, all who are bound up together in the bond of love, and for all who are suffering and in pain. You are the compassionate parent to orphans and the loving guardian of the widows. Into your hands do we commit Marsha&rsquo;s soul. You are Dayan HaEmet, the judge of truth.</p>
+          <p>And to Marsha: May angels be appointed for you to guard you on all your life paths.</p>
+          <p>In G-d&rsquo;s hand lies Marsha&rsquo;s spirit.</p>
+          <p>We conclude with the Shema:</p>
+          <p>Shema, Yisroel, Adonai Elohenu, Adonai Echad,<br>
+          Hear, Oh Israel: G-d is our Lord. G-d is One.</p>
+        </blockquote>
+        <p>Alaiyah b&rsquo;shalom, Marsha. You did good.</p>
+      </details>
     </article>
   </section>
 
